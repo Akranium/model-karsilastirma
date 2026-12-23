@@ -1,0 +1,1 @@
+Bana resimlerimi gösterebileceğim, müze tarzında, tek sayfalık bir galeri sitesi yap. Resimler çerceveler içinde sergilensin.

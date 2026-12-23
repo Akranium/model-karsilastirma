@@ -1,0 +1,15 @@
+Bana, bilgisayarda çalışan, Conway's Game of Life'ı çalıştıran bir uygulama yaz. İstediğin dilde yazabilirsin.
+
+Oyun, sonsuz, iki boyutlu, karesel bir ızgarada oynanır. Uygulamanın basitliği açısından, oyunu 50x50'lik karesel bir ızgarada yaz. Hesaplamalar için kullanıcıya gözükmeyen bir karelik bir sınır ekle.
+
+Oyunun kuralları:
+
+Her hücre, ilk turda "ölüdür" (siyah) veya "diridir" (beyaz). Kullanıcı oyunu başlatmadan önce hücreleri değiştirebilir. Oyun başladıktan sonra oyun kurallara göre kendiliğinden devam eder.
+
+Bir hücrenin etraındaki sekiz hücre o hücreye "bitişik" kabul edilir.
+
+İkiden az veya üçten fazla bitişik canlı hücresi olan hücre ölür.
+
+İki ya da üç bitişik canlı hücresi olan canlı hücre değişmeden kalır.
+
+Tam olarak üç bitişik canlı hücresi olan ölü hücre canlanır.

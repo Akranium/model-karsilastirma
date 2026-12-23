@@ -1,0 +1,16 @@
+Bana istediğin bir konu hakkında bir AI benchmark yaz. Vereceğin çıktı şu alanları içeren bir CSV dosyası olacak:
+
+id: "s-001", artarak gidiyor.
+tur: "metin"
+alan: Sorunun alanı.
+kategori: Alanın alt kategorisi.
+zorluk: 1-3, 1 kolay, 2 orta, 3 zor.
+dil: "en" ya da "tr"
+kaynak: "ai"
+soru: Soruyu buraya yaz.
+doğru_cevap: Doğru cevabı buraya yaz.
+puanlama: "sayisal" ya da "coktan_secmeli"
+tolerans: Sayısal sorularda yüzde cinsinden cevabın doğru kabul edilme aralığı. Çoktan seçmeli sorularda boş bırak.
+not: Boş bırak.
+
+Benchmarkta en az 50 soru, soruların en az %20'si 3 zorluğunda olmalı. Benchmark'ın başarısı modelleri ayırt etme kabiliyetine göre ölçülecek.
