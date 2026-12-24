@@ -1,0 +1,58 @@
+# GÖREV
+Aşağıdaki İngilizce oyun diyaloğunu Türkçeye çevir.
+
+# BAĞLAM
+- Diyalog bir video oyunundan alındı. Satır başındaki işaretler (*, -, +) farklı konuşmacıları gösterir.
+- "*" ile başlayan satırlar Rouxls Kaard adlı karaktere ait. Kendini çok önemli sanan, kibirli ve komik bir kötü adam. Sahte, abartılı bir "eski İngilizce" ile konuşuyor:
+  - Kelimelerin sonuna gereksiz ekler takıyor (hereth, goeth, Snackse, Workse).
+  - Rastgele kelimeleri büyük harfle yazıyor (Desires, Paramours, Duke of Puzzles).
+  - Kendi uydurduğu kelimeleri kullanıyor (Loverse, Bimbitoe).
+- "-" ve "+" ile başlayan satırlar sıradan konuşan diğer karakterlere ait.
+
+# ÇEVİRİ KURALLARI
+
+## 1. Rouxls Kaard'ın satırları
+- Hafif Osmanlıca tadında konuşsun. Ölçü şu: Osmanlıca bilmeyen, Türkçe konuşan biri sözlüğe bakmadan anlayabilmeli.
+  - Kullanabileceğin örnekler: "efendim", "zat-ı âlileri", "bilcümle", "mâlum", "hâlâ", "mezkûr", "maiyet", "kemâl-i memnuniyetle".
+  - Kaçınacakların: anlaşılmayan, ağır Arapça/Farsça tamlamalar.
+- Aksan olarak kendine özgü yazım tuhaflıkları uydur:
+  - Konuşmaya 3–4 tane yazım kuralı seç ve bütün satırlarında tutarlı biçimde uygula.
+  - Yaratıcı ol. Ünlü uzatma, harf değiştirme, gereksiz ek takma, şapka işaretini abartma gibi yöntemler kullanabilirsin.
+  - YASAK: "p" harfini "b"ye çevirmek. Bu yalnızca örnek olarak verildi, kesinlikle kullanma.
+- Orijinaldeki rastgele büyük harf alışkanlığını Türkçede de koru.
+- Uydurma kelimeleri ve lakapları ("Loverse", "Bimbitoe", "Honey 1 / Honey 2") Türkçede aynı komik etkiyi yaratacak biçimde uyarla. Birebir çevirmek zorunda değilsin.
+- Kibirli, teatral ve komik tonu koru. Esprilerin kaybolmamasına dikkat et; bu kısımdaki "geçişlilik özelliği" (Transitive Property) şakası özellikle önemli.
+
+## 2. Diğer karakterlerin satırları ("-" ve "+")
+- Doğal, akıcı, günlük Türkçe kullan.
+- Bu satırlara hiçbir aksan, Osmanlıca kelime ya da yazım tuhaflığı karıştırma.
+
+## 3. Genel
+- Satır sırasını ve satır başındaki işaretleri (*, -, +) aynen koru.
+- Özel isimleri çevirme: Rouxls Kaard, Kris, Tenna.
+- Kekeleme ve duraksamaları koru ("R-Rouxls", "Umm...").
+
+# ÇIKTI FORMATI
+1. Önce Rouxls Kaard için seçtiğin yazım kurallarını kısa bir madde listesiyle yaz.
+2. Ardından yalnızca çeviriyi ver. Başka açıklama ekleme.
+
+# DİYALOG
+* Geh-ha-ha-ha...
+- R-Rouxls Kaard!
+* AND, don't forget my Loverse, Sun Guy and Moon Girl.
+- Um...
+- Kris, get ready for another fight!
+* Ha! Quell your mouth, my dearest Bimbitoe!
+* We're just hereth for the Snackse.
+* Goeth on. I hath no quarrel with thee.
+- Umm... you don't?
+- But... if you capture us, won't you earn Tenna's admiration?
+* Haha! Oh, please! I am Beyonde such shallow Desires...
+* For you See, I hath already Gotten them!
+* My two Paramours art already TV Guy's Second-In-Commande...
+* And by the Transitive Propertie, that also maketh ME...?
+* This world's Personal Duke of Puzzles?
+* Right, Honey 1 and Honey 2? That's howeth this Workse?
++ Umm...?
+* See? It's totally how it Workse.
+* Now begone!

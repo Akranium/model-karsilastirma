@@ -1,0 +1,80 @@
+# Role
+You are an expert front-end developer and web designer with a strong eye for minimalist, gallery-quality presentation.
+
+# Goal
+Build a single-page, museum-style online gallery website where I can exhibit my own artworks. The look should feel like a modern contemporary art museum (think MoMA or Tate Modern): calm, spacious, elegant and focused on the artwork.
+
+# Technical Requirements
+- Use ONLY plain HTML, CSS and vanilla JavaScript. No frameworks, libraries, CDNs or build tools.
+- Deliver everything in ONE self-contained `index.html` file (CSS in a <style> tag, JS in a <script> tag).
+- All site text must be in English.
+- The page must be fully responsive and look polished on mobile, tablet and desktop.
+- Write clean, well-commented code so a beginner can understand and edit it.
+
+# Artwork Data (very important)
+- Store all artworks in a single JavaScript array at the top of the script, clearly marked with a comment like `// === EDIT YOUR ARTWORKS HERE ===`.
+- Each artwork object has only three fields: `title`, `year`, `image` (a file path or URL).
+- Include 6 example entries using placeholder images (e.g. https://picsum.photos with fixed seeds) so the page works immediately.
+- The gallery must be generated dynamically from this array, so I can add more artworks simply by adding new objects, with no other code changes.
+
+# Visual Design: Modern Museum Style
+- Walls: white or very light warm off-white background (e.g. #f7f6f3), lots of whitespace.
+- Typography: a clean, refined sans-serif (system font stack or a similar elegant choice); restrained sizes, generous letter-spacing for headings.
+- Color palette: neutral (white, soft greys, black accents). Nothing should compete with the artworks.
+- Subtle, soft shadows under frames to suggest the works are hanging on a wall.
+
+# Frames
+- Every artwork uses the SAME frame style: a thin, modern black (or dark charcoal) frame.
+- Inside the frame, add a white passe-partout (mat board) with even padding around the image, with a very subtle inner bevel/shadow to look realistic.
+- Images should keep their original aspect ratio (no stretching or cropping distortion).
+
+# Layout
+- Display artworks in a responsive grid (CSS Grid):
+  - Desktop: 3 columns
+  - Tablet: 2 columns
+  - Mobile: 1 column
+- Generous spacing between works, like a real exhibition wall.
+
+# Museum Labels
+- Below each framed artwork, show a small museum-style wall label (a small plaque-like card) containing:
+  - The title (in italics or medium weight)
+  - The year (smaller, muted grey)
+- Labels should be minimal, aligned neatly, and look like real museum placards.
+
+# Header
+- Add a header at the top with the artist's information:
+  - Artist name (large, elegant)
+  - A short one or two sentence bio/tagline
+  - Optional contact/social links (email, Instagram) as simple text links
+- Use clear placeholder text (e.g. "Your Name", "Short bio goes here") that I can easily replace.
+- Keep the header minimal and consistent with the museum aesthetic.
+- Optionally add a very simple footer (e.g. © year + name).
+
+# Interaction: Lightbox
+- Clicking an artwork opens it enlarged in a lightbox overlay:
+  - Dark, semi-transparent background
+  - The enlarged image (still framed, or cleanly displayed) with its title and year beneath
+  - Close with a close (×) button, by clicking outside the image, or pressing the Escape key
+  - Left/right arrows (and keyboard arrow keys) to navigate between artworks
+  - Swipe left/right support on mobile is a plus
+- Prevent the page behind from scrolling while the lightbox is open.
+
+# Animations
+- Use subtle, tasteful animations only. Do NOT overdo it:
+  - Gentle fade-in of artworks as they scroll into view (IntersectionObserver)
+  - Slight lift/shadow increase on hover
+  - Smooth fade/scale transition when opening and closing the lightbox
+- Respect `prefers-reduced-motion` by disabling animations for users who request it.
+
+# Accessibility & Quality
+- Use semantic HTML (header, main, figure, figcaption, footer).
+- Every image has meaningful `alt` text (use the artwork title).
+- Artworks are keyboard-focusable and openable with Enter.
+- Lazy-load images (`loading="lazy"`).
+
+# Output
+1. Provide the complete `index.html` code in one code block.
+2. After the code, give a short explanation (a few bullet points) of:
+   - How to add or replace artworks
+   - How to change the header information
+   - Where to tweak colors and frame styles

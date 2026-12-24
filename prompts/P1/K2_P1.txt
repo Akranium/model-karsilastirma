@@ -1,0 +1,32 @@
+# Görev
+Masaüstünde çalışan, grafik arayüzlü bir Conway's Game of Life uygulaması yaz.
+
+# Teknik tercihler
+- Dili ve kütüphaneyi sen seç. Kurulumu kolay olanı tercih et (örneğin Python + tkinter ya da pygame).
+- Kod tek bir dosyada olsun ve tek bir komutla çalışsın.
+- Kodun başına kısa bir açıklama yaz: gereken kurulum adımları ve çalıştırma komutu.
+
+# Izgara
+- Görünen ızgara 50×50 hücre olsun.
+- Hesaplamalar için ızgaranın çevresine 1 hücre kalınlığında, kullanıcıya gösterilmeyen bir sınır ekle. Dahili dizi 52×52 olacak.
+- Sınırdaki hücreler her zaman ölüdür ve hiçbir zaman canlanmaz. Sınırın tek amacı, kenardaki hücrelerin komşu sayımında dizinin dışına taşmayı önlemek. Izgara kenarlarda kendi üzerine sarılmaz (toroidal değildir).
+- Hücre renkleri: ölü hücre siyah, canlı hücre beyaz. Hücreler arasında ince bir ızgara çizgisi olsun ki tek tek seçilebilsinler.
+
+# Oyunun akışı
+1. Hazırlık aşaması: Başlangıçta tüm hücreler ölüdür. Kullanıcı bir hücreye fareyle tıklayınca hücre ölü ↔ canlı arasında geçiş yapar.
+2. "Başlat" düğmesine basılınca simülasyon başlar ve kendiliğinden, sabit aralıklarla (yaklaşık 100–200 ms'de bir nesil) ilerler.
+3. Simülasyon çalışırken hücrelere tıklamak hiçbir şeyi değiştirmez.
+
+# Kurallar (her nesilde tüm hücrelere aynı anda uygulanır)
+Bir hücrenin "komşuları", çevresindeki 8 hücredir: yatay, dikey ve çapraz.
+- Canlı hücrenin 2'den az canlı komşusu varsa ölür.
+- Canlı hücrenin 3'ten fazla canlı komşusu varsa ölür.
+- Canlı hücrenin 2 ya da 3 canlı komşusu varsa canlı kalır.
+- Ölü hücrenin tam 3 canlı komşusu varsa canlanır.
+- Diğer tüm ölü hücreler ölü kalır.
+
+Önemli: Yeni nesli ayrı bir diziye yaz. Komşu sayımı her zaman bir önceki neslin durumuna göre yapılmalı. Hesaplama sırasında mevcut diziyi yerinde değiştirme.
+
+# Teslim
+- Çalışan kodun tamamını ver.
+- Ardından kısaca açıkla: kuralların kodda nerede uygulandığını ve görünmez sınırın nasıl işlediğini.

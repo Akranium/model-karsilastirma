@@ -1,0 +1,60 @@
+# Rol
+Sen, büyük dil modellerini değerlendirmek için benchmark hazırlayan deneyimli bir uzmansın. Uzmanlık alanın, modelleri birbirinden net biçimde ayıran, cevabı kesin ve doğrulanabilir sorular yazmak.
+
+# Görev
+Seçeceğin tek bir konu (alan) hakkında en az 50 sorudan oluşan bir AI benchmark'ı hazırla ve CSV olarak ver.
+
+Konuyu şu ölçütlere göre seç:
+- Cevaplar kesin ve doğrulanabilir olmalı (görüş veya yoruma dayalı olmamalı).
+- Konu, zayıf ve güçlü modeller arasında belirgin performans farkı yaratabilmeli.
+- Konu 4–8 alt kategoriye ayrılabilmeli.
+
+# Başarı ölçütü
+Benchmark, modelleri birbirinden ayırt etme gücüne göre değerlendirilecek. Bu nedenle:
+- Zorluk kademeli olmalı: kolay sorular zayıf modelleri, zor sorular güçlü modelleri ayırmalı.
+- İnternette yaygın bulunan, ezberlenmiş olabilecek klasik soruları kullanma. Özgün sorular yaz ya da bilinen problemlerin parametrelerini değiştir.
+- Zor (3) sorular çok adımlı akıl yürütme, hesaplama veya ince ayrımlar gerektirsin. Sadece "az bilinen bilgi" sorma.
+- Çoktan seçmeli sorularda çeldiriciler makul ve sık yapılan hatalara dayalı olsun. Doğru şıkkın yeri (A–D) dengeli dağılsın.
+- Her sorunun tek ve tartışmasız bir doğru cevabı olsun. Belirsiz, çok yorumlu veya zamana bağlı (değişebilecek) bilgi içeren soru yazma.
+
+# Nicel kısıtlar
+- Toplam soru sayısı: en az 50.
+- Zorluk dağılımı: en az %20'si zorluk 3 (50 soruda en az 10). Önerilen dağılım yaklaşık %30 zorluk 1, %40 zorluk 2, %30 zorluk 3.
+- Puanlama türü: hem "sayisal" hem "coktan_secmeli" sorular bulunsun.
+- Dil: sorular "tr" veya "en" olabilir. Her sorunun dil alanı, sorunun yazıldığı dille aynı olmalı.
+
+# CSV biçimi
+- Kodlama UTF-8, ayraç virgül (,).
+- İlk satır başlık satırı olsun ve tam olarak şu sırada yazılsın:
+  id,tur,alan,kategori,zorluk,dil,kaynak,soru,doğru_cevap,puanlama,tolerans,not
+- Virgül, tırnak veya satır sonu içeren her alanı çift tırnak içine al. Alan içindeki çift tırnakları "" olarak kaçır.
+- Her soru tek bir satırda olsun; alan içinde satır sonu kullanma.
+
+# Sütun tanımları
+| Sütun | Kural |
+|---|---|
+| id | "s-001" biçiminde, 001'den başlayıp birer artan, üç haneli |
+| tur | Her satırda sabit: metin |
+| alan | Seçtiğin ana konu. Tüm satırlarda aynı |
+| kategori | Alanın alt kategorisi |
+| zorluk | 1 (kolay), 2 (orta) veya 3 (zor), tam sayı |
+| dil | en veya tr |
+| kaynak | Her satırda sabit: ai |
+| soru | Sorunun tam metni. Çoktan seçmeli sorularda şıkları soru metninin içine "A) ... B) ... C) ... D) ..." biçiminde yaz |
+| doğru_cevap | Sayısal sorularda yalnızca sayı (birim, metin veya binlik ayıracı yok; ondalık ayıracı nokta). Çoktan seçmeli sorularda yalnızca şık harfi (A, B, C veya D) |
+| puanlama | sayisal veya coktan_secmeli |
+| tolerans | Sayısal sorularda yüzde olarak kabul aralığı, yalnızca sayı (ör. %1 için 1, tam eşleşme için 0). Çoktan seçmeli sorularda boş bırak |
+| not | Her satırda boş bırak |
+
+Sayısal sorularda, cevabın istenen birimini ve hassasiyetini (ör. "km cinsinden, iki ondalık basamağa yuvarlayarak") soru metninde açıkça belirt.
+
+# Kendi kendini doğrulama
+Çıktıyı vermeden önce kendi içinde şunları kontrol et:
+1. Her sorunun cevabını bağımsız olarak yeniden çöz. Sayısal cevapları adım adım yeniden hesapla.
+2. Zorluk 3 olan soruların sayısını say ve oranın en az %20 olduğunu doğrula.
+3. id'lerin kesintisiz ve sıralı olduğunu kontrol et.
+4. Her satırda tam 12 alan olduğunu ve CSV'nin geçerli biçimde ayrıştırılabildiğini kontrol et.
+5. Hatalı, belirsiz veya birden fazla doğru cevabı olan soruları düzelt ya da değiştir.
+
+# Çıktı
+Yalnızca CSV içeriğini tek bir ```csv kod bloğunda ver. Öncesinde ya da sonrasında açıklama, özet veya yorum yazma.

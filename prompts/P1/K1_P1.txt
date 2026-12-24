@@ -1,0 +1,36 @@
+# Görev
+Kendi resimlerimi sergileyebileceğim, müze havasında, tek sayfalık bir galeri web sitesi oluştur. Her eser gerçekçi bir çerçeve içinde, duvara asılmış gibi sergilensin.
+
+# Teknik gereksinimler
+- Tek bir `index.html` dosyası olsun. CSS ve JavaScript aynı dosyada olsun. Harici kütüphane veya framework kullanma.
+- Resimler `images/` klasöründen yüklensin. Eser bilgileri dosyanın başındaki tek bir JavaScript dizisinde dursun, böylece yeni eser eklemek için yalnızca bu diziyi düzenlemem yetsin:
+  { dosya: "eser1.jpg", baslik: "Eserin Adı", yil: "2024", teknik: "Tuval üzerine yağlı boya", olcu: "50 × 70 cm", aciklama: "Kısa açıklama" }
+- Örnek olarak 6 eser girişi koy. Gerçek resimlerim gelene kadar yer tutucu görseller kullan (örneğin https://picsum.photos).
+- Dikey, yatay ve kare resimlerin hepsi doğru görünsün. Resimler kırpılmasın, en-boy oranları korunsun.
+
+# Görsel tasarım (müze estetiği)
+- Duvar: Sıcak, mat bir duvar rengi (kırık beyaz, açık gri veya koyu bir galeri tonu) ve hafif bir doku ya da gradyan.
+- Çerçeve: Saf CSS ile yapılmış gerçekçi çerçeveler. Ahşap veya altın varak görünümlü bir dış çerçeve, içinde beyaz bir paspartu, derinlik hissi veren iç gölge ve duvara düşen yumuşak gölge olsun. Eserlerin çoğu aynı çerçeveyi kullansın, ama birkaç farklı stil (klasik altın, koyu ahşap, ince siyah modern) olsun. Hangi stilin kullanılacağı eser verisinde seçilebilsin.
+- Işık: Her eserin üstünde, spot ışığı efekti veren hafif bir radyal aydınlatma olsun.
+- Etiket: Her eserin sağında veya altında, müzelerdeki gibi küçük bir künye kartı olsun: başlık, yıl, teknik ve ölçü. Zarif bir serif yazı tipi kullan (örneğin Google Fonts'tan Cormorant Garamond veya Playfair Display).
+- Eserler arasında bol boşluk olsun, kalabalık görünmesin.
+
+# Sayfa yapısı
+1. Giriş: Sanatçının adı ve sergi başlığı, büyük ve zarif bir tipografiyle, bir müze giriş duvarı gibi.
+2. Galeri: Eserler sergi salonu düzeninde. Masaüstünde yan yana, dengeli bir yerleşim; mobilde tek sütun.
+3. Hakkında: Sanatçı hakkında kısa bir bölüm.
+4. Altbilgi: İletişim bilgisi ve telif notu.
+
+# Etkileşim
+- Bir esere tıklanınca tam ekran bir görüntüleyici (lightbox) açılsın. Burada eser büyük görünsün, yanında açıklama yer alsın, ok tuşlarıyla eserler arasında gezilebilsin, ESC tuşuyla ya da dışarı tıklanarak kapatılabilsin. Mobilde kaydırma hareketi de çalışsın.
+- Fareyle üzerine gelince çerçeve hafifçe yükselsin ve gölgesi derinleşsin.
+- Sayfa kaydırıldıkça eserler yumuşak bir şekilde belirsin. Kullanıcı sistemde "azaltılmış hareket" seçtiyse animasyonlar kapansın.
+
+# Kalite
+- Tamamen duyarlı (responsive) olsun: telefon, tablet ve masaüstünde düzgün çalışsın.
+- Erişilebilirlik: Her resimde anlamlı bir alt metni olsun, klavyeyle gezilebilsin, odak göstergeleri görünür olsun, lightbox doğru ARIA rollerini kullansın.
+- Performans: Resimler lazy loading ile yüklensin.
+- Kod temiz, okunur ve yorum satırlarıyla açıklanmış olsun.
+
+# Çıktı
+Önce tam `index.html` kodunu ver. Ardından kısa bir kullanım notu yaz: kendi resimlerimi nasıl ekleyeceğimi, renkleri ve çerçeve stillerini nereden değiştireceğimi anlat.

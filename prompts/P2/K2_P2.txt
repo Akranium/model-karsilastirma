@@ -1,0 +1,80 @@
+Python ve Pygame kullanarak, masaüstünde çalışan bir Conway's Game of Life uygulaması yaz.
+
+## Amaç
+Kullanıcı başlangıç desenini fareyle çizer, simülasyonu başlatır ve nesillerin
+nasıl değiştiğini izler. Simülasyon sonsuz bir ızgarada çalışıyormuş gibi
+davranmalı. Ekranda bu ızgaranın yalnızca 50x50 hücrelik bir bölümü görünür.
+Gereksiz hesaplamayı önlemek için görünür alandan çok uzaklaşan hücreler silinir.
+
+## Sonsuz ızgara ve uzak hücrelerin silinmesi (en önemli gereksinim)
+- Hücre durumunu sabit boyutlu bir dizi (ör. 50x50 liste veya numpy dizisi)
+  olarak tutma. Bunun yerine yalnızca canlı hücrelerin (x, y) koordinatlarını
+  bir küme (set) içinde sakla. Koordinatlar negatif dahil her tam sayı olabilir.
+- Her nesilde sadece canlı hücreleri ve onların komşularını değerlendir.
+  Görünür alanın dışındaki hücreler de aynı kurallarla hesaplanmaya devam etmeli.
+- Görünür alan, ızgaranın sabit bir 50x50 penceresidir (ör. x: 0–49, y: 0–49).
+  Bu pencere içinde kalan canlı hücreler çizilir.
+- Gereksiz hesaplamayı önlemek için bir silme sınırı uygula. Görünür alanın her
+  kenarından itibaren MARGIN hücrelik (varsayılan 50) bir tampon bölge olsun.
+  Varsayılan değerle hesaplanan bölge x: -50–99, y: -50–99 olur. Bu bölgenin
+  dışına çıkan canlı hücreler silinir.
+- Silme işlemi, her nesil hesaplandıktan sonra ayrı bir adım olarak yapılsın.
+  Kurallar normal şekilde uygulanır, ardından bölge dışındaki hücreler kümeden
+  çıkarılır. Bölgenin içindeki hücreler kenara yakın olsalar da kurallara göre
+  normal davranmalı.
+- MARGIN değeri dosyanın başında bir sabit olarak tanımlansın, böylece kolayca
+  değiştirilebilsin.
+- Örnek: Bir glider görünen alanın dışına çıktığında tampon bölgede yoluna
+  devam etmeli, bölgenin sınırına ulaşınca silinmeli. Karşı kenardan geri
+  gelmemeli ve programı yavaşlatmamalı.
+- Görüntünün kenarları için özel bir durum kullanma. Simülasyonu etkileyen tek
+  sınır, yukarıda tanımlanan silme sınırıdır.
+
+## Oyun kuralları
+Her hücrenin, çevresindeki 8 hücre (yatay, dikey ve çapraz) ona bitişik sayılır.
+Her nesilde tüm hücreler aynı anda, önceki neslin durumuna göre güncellenir:
+1. 2'den az veya 3'ten fazla canlı komşusu olan canlı hücre ölür.
+2. 2 veya 3 canlı komşusu olan canlı hücre canlı kalır.
+3. Tam olarak 3 canlı komşusu olan ölü hücre canlanır.
+4. Bunların dışındaki ölü hücreler ölü kalır.
+
+## Görünüm
+- Pencere: 50x50 hücre. Her hücre yaklaşık 12 piksel olsun.
+- Ölü hücre siyah, canlı hücre beyaz olsun. Hücreleri ayırt etmeyi kolaylaştırmak
+  için ince, koyu gri ızgara çizgileri ekle.
+- Izgaranın altında veya üstünde bir bilgi çubuğu olsun. Bu çubukta nesil
+  sayısı, mevcut hız (nesil/saniye) ve durum (Çalışıyor / Duraklatıldı) yazsın.
+  Ayrıca kısa bir tuş rehberi de bulunsun.
+
+## Kontroller
+- Boşluk tuşu: Simülasyonu başlatır, duraklatır veya devam ettirir.
+- N tuşu veya sağ ok: Duraklatılmışken tam olarak bir nesil ilerletir.
+- C tuşu: Tüm canlı hücreleri (görünür alanın dışındakiler dahil) siler,
+  nesil sayacını sıfırlar ve simülasyonu duraklatır.
+- + ve - tuşları: Hızı artırır veya azaltır (ör. 1 ile 30 nesil/saniye arası,
+  varsayılan 10). Hız değişikliği anında uygulanmalı.
+- Nesil sayacı her yeni nesilde 1 artar.
+
+## Hücre düzenleme
+- Kullanıcı hücreleri yalnızca oyun başlamadan önce veya duraklatıldığında
+  düzenleyebilir. Simülasyon çalışırken fare girdisi yok sayılır.
+- Tek tıklama, tıklanan hücreyi tersine çevirir (ölüyse canlanır, canlıysa ölür).
+- Sol tuşa basılı tutup sürüklemek birden çok hücreyi boyar. Sürüklemenin
+  ilk hücresi ölüyse sürükleme boyunca hücreler canlandırılır, canlıysa silinir.
+  Böylece aynı hücre sürükleme sırasında tekrar tekrar değişip titremez.
+- Pencere dışına veya bilgi çubuğuna yapılan tıklamalar hata vermemeli.
+
+## Kod kalitesi
+- Tek bir .py dosyası olsun.
+- Simülasyon mantığını (bir sonraki nesli hesaplayan ve uzak hücreleri silen
+  fonksiyonlar) çizim ve girdi kodundan ayrı tut.
+- Kare hızını hesaplamadan bağımsız tut: Pencere akıcı biçimde (ör. 60 FPS)
+  yenilensin, nesiller ise seçili hıza göre ilerlesin.
+- Sabitleri (hücre boyutu, ızgara boyutu, MARGIN, renkler, hız sınırları)
+  dosyanın başında tanımla.
+- Kodu açıklayıcı Türkçe yorumlarla yaz.
+
+## Yanıt biçimi
+1. Kurulum adımları (Python sürümü, `pip install pygame`).
+2. Tam ve doğrudan çalıştırılabilir kod. Eksik parça veya "..." olmasın.
+3. Çalıştırma komutu ve kontrollerin kısa bir listesi.

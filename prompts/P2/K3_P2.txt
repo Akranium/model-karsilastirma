@@ -1,0 +1,80 @@
+# GÖREV
+Aşağıda verilen İngilizce oyun diyaloğunu Türkçeye çevir. Diyalog, Deltarune adlı video oyunundan alınmıştır.
+
+# BAĞLAM
+- Diyalogdaki karakterlerden biri, Rouxls Kaard, kendini çok önemli sanan, kibirli ama komik bir kötü karakterdir.
+- Rouxls, yapmacık ve eski tarz bir İngilizceyle konuşur ("thee", "hath", "goeth" gibi). Ayrıca yazısında kasıtlı tuhaflıklar vardır:
+  • Cümle ortasındaki bazı kelimeleri rastgele büyük harfle başlatır ("my Loverse", "such shallow Desires").
+  • Kelimelerin sonuna gereksiz "-e" ya da "-eth" ekler ("Snackse", "Workse", "hereth", "Commande").
+  • Kelimelerle oynar ("Loverse" = lovers + verse).
+- Rouxls'un replikleri "*" ile başlar. "-" ve "+" ile başlayan satırlar diğer karakterlere aittir. Bu karakterlerin kim olduğu önemli değildir. Hepsi normal, günlük bir dille konuşur.
+
+# ÇEVİRİ KURALLARI
+
+## 1. Normal konuşan karakterler ("-" ve "+" satırları)
+- Doğal, akıcı ve günlük bir Türkçeyle çevir.
+- Bu satırlara hiçbir aksan, eski kelime ya da yazım tuhaflığı ekleme.
+
+## 2. Rouxls Kaard ("*" satırları): Dil düzeyi
+- Orta yoğunlukta Osmanlıca bir Türkçeyle konuşsun. Ölçüt şu: Ortalama Türkçe bilen biri, sözlüğe bakmadan her cümleyi anlayabilmeli.
+- Arapça ve Farsça kökenli eski kelimeleri, eski hitap ve ifade kalıplarını, Farsça tamlamaları ve resmî, ağdalı cümle yapılarını kullanabilirsin. Ama ağır, anlaşılmaz kelimelerden kaçın.
+- Karakterin kibirli, abartılı ve komik tavrı çeviride hissedilmeli.
+
+## 3. Rouxls Kaard: Aksan ve yazım kuralları
+- Karaktere özgü bir aksan oluşturmak için Türkçenin standart yazımından sapan kurallar icat et.
+- Yaratıcı ol. Ancak "p harfini b'ye yumuşatmak" kuralını KULLANMA. Bu yalnızca bir örnektir ve yasaktır.
+- 3 ile 6 arasında kural belirle ve bu kuralları Rouxls'un TÜM repliklerine tutarlı şekilde uygula. Bir kural bir satırda uygulanıp benzer bir kelimede unutulmamalı.
+- Okunabilirliği bozma. Aksan metni renklendirmeli, anlamı gizlememeli.
+
+## 4. Rouxls Kaard: Orijinal yazı tuhaflıklarının uyarlanması
+- İngilizcedeki tuhaflıkları birebir kopyalama, Türkçeye UYARLA:
+  • Kelimelerin sonuna doğrudan "-e" ya da "-eth" EKLEME. Bunun yerine aynı yapmacık, sahte eskitme etkisini veren, Türkçenin ses yapısına uygun bir karşılık bul.
+  • Rastgele büyük harf alışkanlığını Türkçe metinde de sürdür. Bunu ölçülü yap ve her cümlede birkaç kelimeyle sınırla.
+- Kelime oyunlarını Türkçede de işe yarayacak şekilde yeniden kur.
+
+## 5. İsimler ve özel ifadeler
+- "Rouxls Kaard" ve "Kris" adlarını olduğu gibi bırak.
+- Diğer lakap ve ifadeleri ("Bimbitoe", "Sun Guy", "Moon Girl", "TV Guy", "Loverse", "Snackse", "Duke of Puzzles", "Honey 1", "Honey 2", "Second-In-Commande" vb.) Türkçeye uyarla. Uyarlarken anlamı, komikliği ve Rouxls'un üslubunu koru.
+- Aynı ifade birden fazla geçiyorsa her seferinde aynı karşılığı kullan.
+
+## 6. Biçim
+- Satır sırasını ve satır başındaki işaretleri ("*", "-", "+") aynen koru.
+- Her orijinal satıra karşılık bir çeviri satırı olsun. Satır ekleme, çıkarma ya da birleştirme yapma.
+- "Geh-ha-ha-ha...", "Um...", "Umm...?" gibi ses ve duraksamaları Türkçe okura doğal gelecek şekilde uyarla.
+
+# ÇIKTI FORMATI
+Yanıtını tam olarak iki bölüm hâlinde ver:
+
+**Bölüm 1 – Çeviri**
+Sadece çevrilmiş diyalog. Başına ya da sonuna açıklama ekleme.
+
+**Bölüm 2 – Aksan Kuralları**
+Rouxls için kullandığın yazım ve aksan kurallarını madde madde listele. Her kural için:
+- Kuralın kısa tanımı
+- Çeviriden alınmış 1-2 örnek
+
+Bunların ardından kısa bir alt başlık aç ve şunları listele:
+- Uyarladığın isim ve lakapların orijinal → Türkçe karşılıkları
+- Orijinal tuhaflıkları (büyük harf, "-e"/"-eth" ekleri) nasıl uyarladığın
+
+# DİYALOG
+
+* Geh-ha-ha-ha...
+- R-Rouxls Kaard!
+* AND, don't forget my Loverse, Sun Guy and Moon Girl.
+- Um...
+- Kris, get ready for another fight!
+* Ha! Quell your mouth, my dearest Bimbitoe!
+* We're just hereth for the Snackse.
+* Goeth on. I hath no quarrel with thee.
+- Umm... you don't?
+- But... if you capture us, won't you earn Tenna's admiration?
+* Haha! Oh, please! I am Beyonde such shallow Desires...
+* For you See, I hath already Gotten them!
+* My two Paramours art already TV Guy's Second-In-Commande...
+* And by the Transitive Propertie, that also maketh ME...?
+* This world's Personal Duke of Puzzles?
+* Right, Honey 1 and Honey 2? That's howeth this Workse?
++ Umm...?
+* See? It's totally how it Workse.
+* Now begone!

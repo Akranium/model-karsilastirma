@@ -1,6 +1,6 @@
 Bana istediğin bir konu hakkında bir AI benchmark yaz. Vereceğin çıktı şu alanları içeren bir CSV dosyası olacak:
 
-id: "s-001", artarak gidiyor.
+id: "s-001", numara artarak gidiyor.
 tur: "metin"
 alan: Sorunun alanı.
 kategori: Alanın alt kategorisi.

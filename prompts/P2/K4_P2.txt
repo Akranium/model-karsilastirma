@@ -1,0 +1,94 @@
+# GÖREV
+Büyük dil modellerini birbirinden ayırt etmeye yönelik, yüksek kaliteli bir benchmark veri seti hazırla. Çıktı tek bir CSV dosyası olacak.
+
+# BAĞLAM VE AMAÇ
+- Bu benchmark çoğunlukla öncü (frontier) modelleri test etmek için kullanılacak. Birkaç açık kaynak model de test edilecek.
+- Benchmark'ın kalitesi tek bir ölçüte göre değerlendirilecek: modelleri birbirinden ne kadar iyi ayırt ettiği. En önemli hedef, öncü modeller arasında fark yaratabilmek.
+- Bu yüzden tüm modellerin kolayca çözdüğü sorular da, hiçbir modelin çözemediği belirsiz sorular da değersizdir. Değerli olan, cevabı kesin olan ama ulaşmak için gerçek akıl yürütme isteyen sorulardır.
+
+# KONU SEÇİMİ
+- Konuyu sen seç. Konunun birbirinden belirgin biçimde farklı en az 4 alt kategorisi olmalı.
+- Seçeceğin konu hem sayısal hem çoktan seçmeli sorulara uygun olmalı ve kesin, doğrulanabilir cevaplara izin vermeli.
+- Tüm sorular aynı konuda olmalı. `alan` sütunu her satırda bu konunun adını içermeli. Alt kategoriler `kategori` sütununda yer almalı.
+
+# SORU KALİTESİ KURALLARI
+1. Her sorunun tek ve kesin bir doğru cevabı olmalı. Yoruma açık, güncelliğini yitirebilecek ya da kaynağa göre değişebilecek bilgilere dayanan sorular yazma.
+2. Soru, çözmek için gereken tüm bilgiyi içermeli. Gerekli varsayımları (yuvarlama, sabit değerler, birimler) soru metninde açıkça belirt.
+3. Ayırt edicilik için şunları tercih et:
+   - Birden fazla adımı zincirleme olarak gerektiren akıl yürütme
+   - İlk bakışta akla gelen ama yanlış olan "tuzak" cevaba sahip sorular
+   - Ezbere dayalı bilgi yerine kavramı gerçekten anlamayı gerektiren sorular
+   - Bilinen problemlerin değiştirilmiş varyasyonları (sayıları ya da koşulları değiştirilmiş hâller)
+4. Özgünlük şart değil ama kaliteyi artırır. İnternette cevabıyla birlikte yaygın olarak bulunan klasik soruları olduğu gibi kopyalama. Kullanacaksan değiştirerek kullan.
+5. Çoktan seçmeli sorular:
+   - Her soruda tam olarak 4 şık (A, B, C, D) olmalı.
+   - Yanlış şıklar (çeldiriciler) inandırıcı olmalı. Tercihen tipik hata yollarından çıkan cevaplar olmalı.
+   - Doğru cevabın harfi sorular arasında dengeli dağılmalı (her harf yaklaşık %25).
+   - "Hepsi" ya da "Hiçbiri" gibi şıklar kullanma.
+6. Sayısal sorular:
+   - Cevap tek bir sayı olmalı. Birim, metin ya da açıklama içermemeli.
+7. Soru metni, cevabı ya da ipucunu açık etmemeli.
+
+# ZORLUK TANIMLARI
+- 1 (kolay): Konuya hâkim herkesin ve çoğu küçük modelin çözebileceği, 1-2 adımlık sorular.
+- 2 (orta): Birkaç adım ve dikkat gerektiren, küçük açık modellerin sıkça hata yapacağı sorular.
+- 3 (zor): Uzun akıl yürütme zinciri, ince kavramsal ayrımlar ya da tuzak içeren, öncü modellerin bile bir kısmının hata yapabileceği sorular.
+
+Zorluk etiketleri gerçekçi olmalı. Bir soruyu sırf oranı tutturmak için "3" olarak etiketleme.
+
+# MİKTAR VE DAĞILIM
+- En az 50 soru yaz. Daha fazlası da olabilir.
+- Soruların en az %20'si zorluk 3 olmalı. Bunun ötesinde dağılım serbest.
+- Sorular tüm alt kategorilere makul ölçüde dağılmalı.
+- Puanlama türleri arasında anlamlı bir karışım olmalı (ikisinden de yeterli sayıda soru).
+- Dil olarak "tr" ya da "en" kullanabilirsin, dağılım serbest. Aynı soruyu iki dilde yazma (paralel soru olmasın).
+
+# DOĞRULAMA (ZORUNLU)
+Her soruyu CSV'ye yazmadan önce şunları yap:
+1. Soruyu, cevabını bilmiyormuş gibi baştan ve bağımsız olarak çöz.
+2. Sayısal sorularda hesabı adım adım ve mümkünse farklı bir yoldan ikinci kez yap. Sonuçlar tutmuyorsa hatayı bul.
+3. Çoktan seçmeli sorularda yalnızca bir şıkkın doğru olduğunu, diğer üç şıkkın kesinlikle yanlış olduğunu kontrol et.
+4. Belirsiz bir nokta, birden fazla savunulabilir cevap ya da emin olmadığın bir bilgi varsa soruyu düzelt ya da çıkarıp yerine yenisini yaz.
+5. Son olarak zor soru oranının %20'yi geçtiğini ve id'lerin kesintisiz sıralandığını kontrol et.
+
+Doğrulama sürecini çıktıya yazma. Çıktıda yalnızca doğrulanmış sorular yer alsın.
+
+# CSV FORMATI
+Sütunlar şu sırayla ve tam olarak şu başlık isimleriyle olmalı:
+id,tur,alan,kategori,zorluk,dil,kaynak,soru,dogru_cevap,puanlama,tolerans,not
+
+Sütun kuralları:
+- id: "s-001" biçiminde, 001'den başlayarak birer artan, üç haneli (s-001, s-002, …).
+- tur: her satırda "metin".
+- alan: seçtiğin konunun adı (tüm satırlarda aynı).
+- kategori: sorunun alt kategorisi.
+- zorluk: 1, 2 ya da 3.
+- dil: "tr" ya da "en". Soru hangi dilde yazıldıysa o.
+- kaynak: her satırda "ai".
+- soru: soru metni. Çoktan seçmeli sorularda şıklar soru metninin sonunda, aynı satırda şu biçimde olmalı: "… A) … B) … C) … D) …"
+- dogru_cevap:
+  - Çoktan seçmelide yalnızca tek bir büyük harf: A, B, C ya da D.
+  - Sayısalda yalnızca sayı. Ondalık ayırıcı olarak nokta kullan (ör. 3.75). Binlik ayırıcı, birim, yüzde işareti ya da boşluk kullanma.
+- puanlama: "sayisal" ya da "coktan_secmeli".
+- tolerans:
+  - Sayısal sorularda, cevap tam olarak hesaplanabiliyorsa (tam sayı ya da kesin ondalık) "0".
+  - Cevap yaklaşık bir değerse (yuvarlama, irrasyonel sayı ya da ölçüm içeriyorsa) 0.5 ile 1 arasında bir yüzde değeri. Yüzde işareti olmadan yaz (ör. 0.5 ya da 1).
+  - Çoktan seçmeli sorularda boş bırak.
+- not: her satırda boş bırak.
+
+Teknik kurallar:
+- Alan ayırıcı virgül olmalı.
+- Karakter kodlaması UTF-8 olmalı (Türkçe karakterler bozulmasın).
+- Virgül, tırnak işareti ya da satır sonu içeren alanları çift tırnak (") içine al. Alanın içindeki çift tırnakları iki kez yaz (""). Güvenli olması için soru sütununu her zaman çift tırnak içine al.
+- Hiçbir alanda satır sonu olmamalı. Her soru tek bir satırda yer almalı.
+- Boş alanlar gerçekten boş olmalı (iki virgül arasında hiçbir şey olmamalı).
+
+# ÇIKTI
+- Dosya oluşturma imkânın varsa sonucu "benchmark.csv" adlı bir dosyaya yaz.
+- Yoksa CSV'nin tamamını tek bir kod bloğu içinde ver.
+- CSV'den önce ya da sonra açıklama, özet veya yorum ekleme. İlk satır başlık satırı olmalı.
+
+# ÖRNEK SATIRLAR (yalnızca biçim örneğidir, içerik olarak kullanma)
+id,tur,alan,kategori,zorluk,dil,kaynak,soru,dogru_cevap,puanlama,tolerans,not
+s-001,metin,Örnek Alan,Alt Kategori 1,2,tr,ai,"Bir sorunun metni burada yer alır, gerekli tüm varsayımlar belirtilir. Sonuç kaçtır?",42,sayisal,0,
+s-002,metin,Örnek Alan,Alt Kategori 2,3,en,ai,"Question text goes here? A) first option B) second option C) third option D) fourth option",C,coktan_secmeli,,
