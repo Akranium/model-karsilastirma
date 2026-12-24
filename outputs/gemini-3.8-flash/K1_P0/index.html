@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müze & Sanat Galerisi</title>
+    <!-- Zarif Müze Yazı Tipleri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENEL VE MÜZE AMBİYANSI --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Dokulu ve loş müze duvarı efekti */
+            background-color: #121110;
+            background-image: radial-gradient(circle at 50% 20%, #2a2624 0%, #121110 70%);
+            color: #e6e2dd;
+            font-family: 'Cormorant Garamond', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- BAŞLIK ALANI --- */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c5a059, transparent);
+            margin: 20px auto 0;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            letter-spacing: 6px;
+            color: #d4af37;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        p.subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: #a8a29e;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* --- GALERİ ALANI (DUVAR) --- */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 80px 50px;
+            justify-items: center;
+        }
+
+        /* Tekil Eser Alanı */
+        .art-stand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Tablo Üzerindeki Spot Işık */
+        .art-stand::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            width: 120%;
+            height: 80%;
+            background: radial-gradient(ellipse at top, rgba(255, 240, 200, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- KLASİK MÜZE ÇERÇEVESİ --- */
+        .frame {
+            position: relative;
+            background: #2b1d0c; /* Dış ahşap/altın katmanı */
+            padding: 18px; /* Çerçeve kalınlığı */
+            border-radius: 4px;
+            /* Altın varak ve derinlik efekti sağlayan çoklu gölgeler */
+            box-shadow: 
+                0 0 0 2px #5c4314,
+                0 0 0 5px #c5a059,
+                0 0 0 8px #2b1d0c,
+                0 25px 40px rgba(0, 0, 0, 0.8),
+                inset 0 0 10px rgba(0,0,0,0.8);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .frame:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 
+                0 0 0 2px #8a651e,
+                0 0 0 5px #e5c158,
+                0 0 0 8px #2b1d0c,
+                0 35px 50px rgba(0, 0, 0, 0.95),
+                inset 0 0 12px rgba(0,0,0,0.9);
+        }
+
+        /* Paspartu (Resim ile çerçeve arasındaki mat beyaz/krem karton) */
+        .matting {
+            background: #f4f1ea;
+            padding: 25px;
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Resmin Kendisi */
+        .artwork {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+            filter: contrast(1.05);
+        }
+
+        /* --- PİRİNÇ MÜZE ETİKETİ / PLAKETİ --- */
+        .placard {
+            margin-top: 25px;
+            background: linear-gradient(135deg, #2a241c 0%, #15120e 100%);
+            border: 1px solid #7c6231;
+            padding: 12px 25px;
+            text-align: center;
+            border-radius: 2px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+            width: 80%;
+            max-width: 260px;
+            z-index: 2;
+        }
+
+        .art-title {
+            font-size: 1.25rem;
+            color: #d8c29d;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .art-artist {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: #8c8275;
+            margin-top: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .art-year {
+            font-size: 0.85rem;
+            color: #aa987e;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        /* --- BÜYÜTME MODAL (LIGHTBOX) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-img {
+            max-width: 85%;
+            max-height: 80vh;
+            border: 8px solid #1a1612;
+            outline: 2px solid #c5a059;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+        }
+
+        .modal-caption {
+            margin-top: 15px;
+            font-size: 1.4rem;
+            color: #e5c158;
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #c5a059;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        /* --- MOBİL UYUMLULUK --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; letter-spacing: 3px; }
+            .gallery-container { grid-template-columns: 1fr; gap: 60px; }
+            .artwork { height: 320px; }
+            .matting { padding: 15px; }
+            .frame { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Devlet Resim Müzesi</h1>
+        <p class="subtitle">Kalıcı Koleksiyon Sergisi — Salon I</p>
+    </header>
+
+    <main class="gallery-container">
+
+        <!-- Eser 1 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=800&auto=format&fit=crop" alt="Huzur Bahçesi">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Botanika</div>
+                <div class="art-artist">Valentin de Boulogne</div>
+                <div class="art-year">Tuval üzerine yağlıboya, 1884</div>
+            </div>
+        </div>
+
+        <!-- Eser 2 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1582561424760-0321d75e81fa?q=80&w=800&auto=format&fit=crop" alt="Portre">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Bilinmeyen Leydi</div>
+                <div class="art-artist">Eleanor Vance</div>
+                <div class="art-year">Ahşap panel, 1792</div>
+            </div>
+        </div>
+
+        <!-- Eser 3 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?q=80&w=800&auto=format&fit=crop" alt="Natürmort">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Güz Meyveleri</div>
+                <div class="art-artist">Henri Fantin</div>
+                <div class="art-year">Tuval üzerine yağlıboya, 1866</div>
+            </div>
+        </div>
+
+        <!-- Eser 4 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=800&auto=format&fit=crop" alt="Klasik Heykel">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Mermerin Ruhu</div>
+                <div class="art-artist">Lucien Laurent</div>
+                <div class="art-year">Eskiz & Füzen, 1902</div>
+            </div>
+        </div>
+
+        <!-- Eser 5 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop" alt="Sonsuzluk">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Işığın Dansı</div>
+                <div class="art-artist">Klara Lindström</div>
+                <div class="art-year">Tuval üzerine akrilik, 1921</div>
+            </div>
+        </div>
+
+        <!-- Eser 6 -->
+        <div class="art-stand">
+            <div class="frame" onclick="openModal(this)">
+                <div class="matting">
+                    <img class="artwork" src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=800&auto=format&fit=crop" alt="Soyut Evren">
+                </div>
+            </div>
+            <div class="placard">
+                <div class="art-title">Kozmik Kaos</div>
+                <div class="art-artist">Arthur Pendelton</div>
+                <div class="art-year">Karışık teknik, 1935</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Eser Büyütme Penceresi (Lightbox) -->
+    <div id="artModal" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- BASİT ETKİLEŞİM KODU -->
+    <script>
+        const modal = document.getElementById('artModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+
+        function openModal(frameElement) {
+            const img = frameElement.querySelector('.artwork');
+            const stand = frameElement.closest('.art-stand');
+            const title = stand.querySelector('.art-title').innerText;
+            const artist = stand.querySelector('.art-artist').innerText;
+
+            modalImg.src = img.src;
+            modalCaption.innerText = `${title} — ${artist}`;
+            
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        // 'ESC' tuşuna basınca kapat
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+model: openrouter/qwen/qwen3.8-flash
+input_tokens: 2185
+output_tokens: 50197
+reasoning_tokens: 46043
+cached_input_tokens: 0
+sure_sn: 442.2
+baslangic_utc: 2026-12-24T17:04:38.845611+00:00
+yontem: llm prompt (OpenRouter)
+llm_ham_cikti: Token usage: 2,185 input, 50,197 output, {"input_tokens_details": {"cache_write_tokens": 0, "cached_tokens": 0, "cache_write_tokens_details": null}, "output_tokens_details": {"reasoning_tokens": 46043}}
+
+# maliyet
+maliyet_usd: 0.02392034
+liste_fiyat_hesabi_usd: 0.02392
+fiyat_girdi_usd_per_M: 0.15
+fiyat_cikti_usd_per_M: 0.47
+maliyet_kaynagi: OpenRouter'ın faturaladığı gerçek tutar (llm loglarındaki usage.cost)

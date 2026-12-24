@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Selected Works · Online Gallery</title>
+<meta name="description" content="A museum-style online gallery exhibiting the works of Your Name.">
+<meta name="color-scheme" content="light">
+
+<style>
+/* ==========================================================================
+   YOUR GALLERY — a single-file, museum-style exhibition page
+   --------------------------------------------------------------------------
+   TABLE OF CONTENTS
+   1.  Design tokens (colours, fonts, spacing)  ← tweak look & feel here
+   2.  Reset & base
+   3.  Ambient wall (grain, light pools)
+   4.  Fixed top bar + scroll progress
+   5.  Entrance wall (opening panel)
+   6.  Ticker
+   7.  Frames, mats (passe-partout) & labels
+   8.  Gallery grid
+   9.  Wall text / statement
+   10. Index (with cursor preview)
+   11. Visiting information
+   12. Footer
+   13. Lightbox
+   14. Motion preferences & responsive rules
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS — the easiest place to re-skin the whole site
+   -------------------------------------------------------------------------- */
+:root{
+  /* Wall: warm museum off-white (the brief's #f7f6f3) */
+  --wall:#f7f6f3;
+  --wall-2:#efece6;          /* deeper tone for the "floor" gradient */
+  --paper:#fffefc;           /* mat board / plaque paper */
+  --ink:#16150f;             /* near-black text */
+  --ink-2:#55524b;           /* secondary text */
+  --ink-3:#8b877e;           /* muted labels */
+  --hair:rgba(22,21,15,.15); /* hairlines on the wall */
+  --hair-soft:rgba(22,21,15,.08);
+
+  /* The frame: thin dark charcoal. Change these two lines for a
+     light or oak frame, e.g. --frame:#e8e5df; --frame-edge:#c9c4ba;      */
+  --frame:#1d1c19;
+  --frame-edge:#413f3a;
+
+  /* Typography: a refined grotesque for structure, a serif for reading.
+     Both are system stacks — nothing is downloaded from a CDN.            */
+  --sans:"Helvetica Neue", Helvetica, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif:"Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+
+  --bar-h:58px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --dur:.55s;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--wall);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:clamp(16px,.55vw + 14.6px,18.5px);
+  line-height:1.66;
+  position:relative;
+  z-index:0;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p,dl,dd,dt{margin:0}
+
+/* small caps "wall lettering" utility */
+.sans{
+  font-family:var(--sans);
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:.68rem;
+  line-height:1.4;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:var(--sans);font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;font-size:.66rem;
+  color:var(--ink-2);
+}
+.eyebrow::before{
+  content:"";width:22px;height:1px;background:var(--ink);opacity:.55;
+}
+
+/* accessible focus ring everywhere */
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
+.on-dark :focus-visible{outline-color:#fff}
+
+.skip{
+  position:absolute;left:12px;top:-60px;z-index:200;
+  background:var(--ink);color:var(--wall);
+  padding:10px 16px;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;transition:top .25s;
+}
+.skip:focus{top:12px}
+
+.wrap{
+  width:min(1280px,100%);
+  margin-inline:auto;
+  padding-inline:clamp(20px,5vw,72px);
+}
+section[id]{scroll-margin-top:calc(var(--bar-h) + 24px)}
+
+
+/* --------------------------------------------------------------------------
+   3. AMBIENT WALL — a whisper of light and film grain, nothing louder
+   -------------------------------------------------------------------------- */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60% 42% at 18% 0%,rgba(255,255,255,.95),transparent 72%),
+    radial-gradient(52% 38% at 88% 16%,rgba(255,255,255,.7),transparent 74%),
+    linear-gradient(180deg,transparent 62%,rgba(22,21,15,.045) 100%);
+}
+.grain{
+  position:fixed;inset:0;z-index:4;pointer-events:none;
+  opacity:.05;mix-blend-mode:multiply;background-size:180px 180px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* --------------------------------------------------------------------------
+   4. FIXED TOP BAR + SCROLL PROGRESS
+   -------------------------------------------------------------------------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:var(--bar-h);
+  display:flex;align-items:center;
+  background:rgba(247,246,243,.86);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s,background .4s;
+}
+.topbar.is-stuck{
+  background:rgba(247,246,243,.94);
+  border-bottom-color:var(--hair);
+  backdrop-filter:blur(10px);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;width:min(1280px,100%)}
+.brand{
+  font-family:var(--sans);font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;
+  white-space:nowrap;
+}
+.topbar nav{margin-left:auto;display:flex;gap:clamp(14px,2.4vw,30px);align-items:center}
+.topbar nav a{
+  position:relative;font-family:var(--sans);font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);
+  padding-block:6px;transition:color .3s;
+}
+.topbar nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease);
+}
+.topbar nav a:hover{color:var(--ink)}
+.topbar nav a:hover::after{transform:scaleX(1)}
+.count-pill{
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);border:1px solid var(--hair);border-radius:100px;padding:4px 10px;
+}
+.progress{
+  position:absolute;left:0;bottom:-1px;height:1.5px;width:100%;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+}
+@media (max-width:600px){.topbar nav a.hide-s{display:none}}
+
+
+/* --------------------------------------------------------------------------
+   5. ENTRANCE WALL  (the opening panel: vinyl lettering + wall text plaque)
+   -------------------------------------------------------------------------- */
+.entrance{
+  padding-top:calc(var(--bar-h) + clamp(46px,9vh,110px));
+  padding-bottom:clamp(38px,6vh,70px);
+}
+.entrance-grid{display:grid;gap:clamp(28px,4vw,56px)}
+@media (min-width:900px){
+  .entrance-grid{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);align-items:end}
+}
+.room-tag{margin-bottom:clamp(18px,3vh,30px)}
+.mural{
+  font-family:var(--sans);
+  font-weight:500;
+  letter-spacing:-.028em;
+  line-height:.87;
+  text-transform:uppercase;
+  font-size:clamp(2.9rem,12.6vw,10.8rem);
+  color:var(--ink);
+}
+.mural .l{display:block;overflow:hidden}
+.mural .l>span{display:block;transform:translateY(115%);transition:transform 1.1s var(--ease)}
+.mural .l:nth-child(2)>span{transition-delay:.11s}
+.mural.in .l>span,.in .mural .l>span{transform:none}
+.tagline{
+  margin-top:clamp(16px,2.6vh,26px);
+  font-family:var(--sans);font-size:clamp(.78rem,.9vw,.92rem);
+  font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+}
+.tagline .dot{color:var(--ink-3);margin-inline:.6em}
+
+/* the wall-text plaque next to the lettering */
+.plaque{
+  background:var(--paper);
+  border:1px solid var(--hair);
+  padding:clamp(18px,2.2vw,26px);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 12px 26px -18px rgba(22,21,15,.35);
+}
+.plaque h2{
+  font-family:var(--sans);font-weight:500;font-size:.66rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--hair-soft);
+}
+.plaque p{font-size:.94rem;line-height:1.72;color:var(--ink-2)}
+.plaque p+p{margin-top:.85em}
+.meta-rows{margin-top:18px;border-top:1px solid var(--hair-soft);padding-top:14px}
+.meta-rows div{
+  display:flex;justify-content:space-between;gap:14px;
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 0;color:var(--ink-2);
+}
+.meta-rows dt{color:var(--ink-3)}
+.entry{
+  display:inline-flex;align-items:center;gap:.7em;margin-top:20px;
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:6px;
+}
+.entry .arw{display:inline-block;transition:transform .4s var(--ease)}
+.entry:hover .arw{transform:translateY(4px)}
+
+.hang-line{
+  margin-top:clamp(34px,6vh,66px);
+  border:0;border-top:1px solid var(--hair);
+  position:relative;
+}
+.hang-line::before,.hang-line::after{
+  content:"";position:absolute;top:-4px;width:1px;height:8px;background:var(--hair);
+}
+.hang-line::before{left:0}
+.hang-line::after{right:0}
+
+
+/* --------------------------------------------------------------------------
+   6. TICKER (exhibition index, slowly circulating)
+   -------------------------------------------------------------------------- */
+.ticker{
+  border-block:1px solid var(--hair);
+  background:var(--wall-2);
+  overflow:hidden;padding-block:11px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.ticker-track{display:flex;width:max-content}
+.ticker-grp{
+  display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem;
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-2);white-space:nowrap;
+}
+.ticker-grp i{font-style:normal;color:var(--ink-3)}
+.ticker-grp b{font-weight:500;color:var(--ink)}
+
+
+/* --------------------------------------------------------------------------
+   7. FRAMES, MATS & LABELS  ← the physical language of the show
+   -------------------------------------------------------------------------- */
+.frame{
+  position:relative;
+  background:var(--frame);
+  padding:5px;                                   /* frame face width */
+  border-radius:1px;
+  box-shadow:
+    inset 0 0 0 1px var(--frame-edge),           /* lit bevel on the frame */
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 1px 1px rgba(22,21,15,.16),
+    0 16px 26px -14px rgba(22,21,15,.34);       /* cast shadow on the wall */
+  transition:box-shadow var(--dur) var(--ease);
+}
+/* passe-partout (mat board) with inner bevel + shadow into the rebate */
+.mat{
+  background:var(--paper);
+  padding:clamp(13px,2.9vw,30px);
+  box-shadow:
+    inset 0 0 0 1px rgba(22,21,15,.14),
+    inset 2px 3px 7px rgba(22,21,15,.13),
+    inset -1px -1px 0 rgba(255,255,255,.9);
+}
+/* the artwork itself — original aspect ratio is always preserved */
+.art{width:100%;height:auto;background:#e9e6df}
+/* glass sheen, revealed on hover */
+.frame::after{
+  content:"";position:absolute;inset:5px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.14) 100%);
+  opacity:0;transition:opacity .6s var(--ease);
+}
+
+/* museum wall label / placard */
+.label{
+  display:inline-flex;align-items:flex-start;gap:14px;
+  margin-top:16px;padding:9px 14px 10px;
+  background:var(--paper);
+  border:1px solid var(--hair);
+  box-shadow:0 8px 18px -14px rgba(22,21,15,.5);
+  transform:translateX(-7px);
+  transition:transform .5s var(--ease),border-color .5s;
+}
+.label .num{
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.14em;
+  color:var(--ink-3);border:1px solid var(--hair-soft);
+  padding:2px 6px;margin-top:2px;
+}
+.label-txt{
+  font-family:var(--sans);font-size:.7rem;line-height:1.5;
+  letter-spacing:.03em;color:var(--ink-3);
+  min-width:0;
+}
+/* line-mask reveal inside the label */
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform .8s var(--ease)}
+.mask:nth-of-type(3)>span{transition-delay:.07s}
+.in .mask>span{transform:none}
+.label-title{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:.94rem;letter-spacing:0;color:var(--ink);
+}
+.hint{
+  display:block;overflow:hidden;
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  max-height:0;opacity:0;transition:max-height .4s var(--ease),opacity .4s;
+}
+.hint>span{display:block;padding-top:4px}
+
+
+/* --------------------------------------------------------------------------
+   8. GALLERY GRID
+   -------------------------------------------------------------------------- */
+.gallery{padding-block:clamp(50px,9vh,104px)}
+.sec-head{
+  display:grid;gap:16px;align-items:end;margin-bottom:clamp(34px,5.5vh,64px);
+  padding-bottom:16px;border-bottom:1px solid var(--hair);
+}
+@media (min-width:760px){.sec-head{grid-template-columns:minmax(0,1fr) auto auto}}
+.sec-title{
+  font-family:var(--sans);font-weight:500;
+  font-size:clamp(1.4rem,3.4vw,2.5rem);
+  letter-spacing:-.01em;text-transform:uppercase;line-height:1;
+}
+.sec-note{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.sec-note em{font-family:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:.92rem;color:var(--ink-3)}
+
+/* Desktop 3 columns · tablet 2 · mobile 1.  Every work hangs from the same
+   top line, like a real installation. Change `gap` for wall spacing.        */
+#grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(38px,5vw,80px) clamp(28px,3.6vw,64px);
+  align-items:start;
+}
+@media (min-width:640px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.work{
+  position:relative;
+  opacity:0;transform:translateY(26px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+}
+.work.in{opacity:1;transform:none}
+.work .lift{display:block;transition:transform .55s var(--ease)}
+.work-btn{display:block;width:100%;text-align:left}
+@media (hover:hover){
+  .work:hover .lift{transform:translateY(-8px)}
+  .work:hover .frame{
+    box-shadow:
+      inset 0 0 0 1px var(--frame-edge),
+      inset 0 -1px 0 rgba(0,0,0,.55),
+      0 2px 2px rgba(22,21,15,.18),
+      0 34px 44px -20px rgba(22,21,15,.42);
+  }
+  .work:hover .frame::after{opacity:1}
+  .work:hover .label{transform:translateX(0);border-color:rgba(22,21,15,.28)}
+  .work:hover .hint{max-height:2em;opacity:1}
+}
+.work-btn:focus-visible{outline:none}
+.work-btn:focus-visible .frame{
+  box-shadow:inset 0 0 0 1px var(--frame-edge),0 0 0 2.5px var(--wall),0 0 0 4.5px var(--ink);
+}
+.work-btn:focus-visible .hint{max-height:2em;opacity:1}
+
+
+/* --------------------------------------------------------------------------
+   9. WALL TEXT / STATEMENT — sticky heading beside scrolling prose
+   -------------------------------------------------------------------------- */
+.statement{
+  background:linear-gradient(180deg,var(--wall-2),var(--wall) 45%);
+  border-top:1px solid var(--hair);
+  padding-block:clamp(56px,10vh,120px);
+}
+.st-grid{display:grid;gap:clamp(26px,4vw,70px)}
+@media (min-width:900px){
+  .st-grid{grid-template-columns:minmax(170px,24%) minmax(0,1fr)}
+  .st-rail{position:sticky;top:calc(var(--bar-h) + 34px);align-self:start}
+}
+.st-rail h2{
+  font-family:var(--sans);font-weight:500;font-size:1.02rem;
+  letter-spacing:.16em;text-transform:uppercase;line-height:1.3;
+}
+.st-rail .stamp{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--hair);
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.st-body{max-width:60ch}
+.st-body .lede{
+  font-size:clamp(1.28rem,2.3vw,1.85rem);line-height:1.42;letter-spacing:-.012em;
+}
+.st-body .lede::first-line{color:var(--ink)}
+.st-body p{margin-top:1.1em;color:var(--ink-2)}
+.pull{
+  margin:clamp(26px,4vh,44px) 0;padding:22px 0;
+  border-block:1px solid var(--hair);
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.7vw,1.32rem);
+  line-height:1.5;color:var(--ink);
+}
+.sig{
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:22px;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags li{
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-2);border:1px solid var(--hair);padding:6px 11px;
+  transition:background .35s,color .35s;
+}
+.tags li:hover{background:var(--ink);color:var(--wall)}
+
+
+/* --------------------------------------------------------------------------
+   10. INDEX — a checklist of the show, with a cursor-following thumbnail
+   -------------------------------------------------------------------------- */
+.index{padding-block:clamp(52px,9vh,104px)}
+.index-list{margin-top:clamp(22px,4vh,40px);border-top:1px solid var(--hair)}
+.idx-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:10px clamp(12px,2.4vw,30px);align-items:baseline;
+  width:100%;text-align:left;
+  padding:clamp(14px,2.2vh,20px) 0;
+  border-bottom:1px solid var(--hair);
+  position:relative;transition:padding-left .45s var(--ease),background .45s;
+}
+.idx-row .i{font-family:var(--sans);font-size:.64rem;letter-spacing:.14em;color:var(--ink-3)}
+.idx-row .t{font-family:var(--serif);font-size:clamp(1.02rem,2.3vw,1.5rem);line-height:1.25}
+.idx-row .t em{font-style:italic}
+.idx-row .y{font-family:var(--sans);font-size:.68rem;letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.idx-row::after{
+  content:"Enlarge";position:absolute;right:0;bottom:0;
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--wall);background:var(--ink);padding:3px 8px;
+  opacity:0;transform:translateY(6px);transition:.4s var(--ease);
+}
+@media (hover:hover){
+  .idx-row:hover{padding-left:clamp(8px,1.4vw,20px)}
+  .idx-row:hover .t{font-style:italic}
+  .idx-row:hover::after{opacity:1;transform:none}
+}
+.idx-thumb{
+  position:fixed;top:0;left:0;z-index:70;pointer-events:none;
+  width:200px;aspect-ratio:4/5;
+  background:var(--frame);padding:5px;
+  box-shadow:inset 0 0 0 1px var(--frame-edge),0 26px 40px -22px rgba(22,21,15,.6);
+  opacity:0;transform:translate(-50%,-50%) scale(.88);
+  transition:opacity .4s var(--ease),transform .5s var(--ease);
+}
+.idx-thumb.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.idx-thumb img{width:100%;height:100%;object-fit:cover;background:#e9e6df}
+
+
+/* --------------------------------------------------------------------------
+   11. VISITING INFORMATION — wayfinding panel, not "feature cards"
+   -------------------------------------------------------------------------- */
+.visit{
+  background:var(--ink);color:#efece6;position:relative;
+  padding-block:clamp(56px,10vh,116px);
+}
+.visit .eyebrow{color:#a9a49a}
+.visit .eyebrow::before{background:#efece6}
+.visit-grid{display:grid;gap:clamp(34px,6vw,80px);margin-top:clamp(26px,4vh,44px)}
+@media (min-width:900px){
+  .visit-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+}
+.visit h2{
+  font-family:var(--sans);font-weight:500;
+  font-size:clamp(1.8rem,5.4vw,3.4rem);letter-spacing:-.02em;
+  text-transform:uppercase;line-height:1;
+}
+.visit .note{margin-top:20px;max-width:42ch;color:#b9b4a9;font-size:.96rem}
+.dl{display:grid;gap:0}
+.dl>div{
+  display:grid;grid-template-columns:minmax(96px,26%) minmax(0,1fr);
+  gap:14px;padding:15px 0;border-bottom:1px solid rgba(239,236,230,.16);
+}
+.dl dt{
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:#8d887d;padding-top:3px;
+}
+.dl dd{font-size:.98rem}
+.dl a{border-bottom:1px solid rgba(239,236,230,.35);transition:border-color .3s,color .3s}
+.dl a:hover{color:#fff;border-color:#fff}
+.visit .fine{
+  margin-top:26px;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:#7e796e;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. FOOTER
+   -------------------------------------------------------------------------- */
+footer{
+  background:var(--ink);color:#efece6;
+  border-top:1px solid rgba(239,236,230,.16);
+  padding-bottom:clamp(30px,5vh,50px);
+}
+.wordmark{
+  font-family:var(--sans);font-weight:500;text-transform:uppercase;
+  font-size:clamp(2.1rem,11vw,7rem);line-height:.9;letter-spacing:-.03em;
+  padding-top:clamp(30px,6vh,60px);
+}
+.foot-bar{
+  display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+  margin-top:clamp(26px,5vh,50px);padding-top:18px;
+  border-top:1px solid rgba(239,236,230,.16);
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#8d887d;
+}
+.foot-bar a{color:#efece6;border-bottom:1px solid rgba(239,236,230,.3)}
+.foot-bar a:hover{border-color:#fff}
+.foot-bar .grow{margin-left:auto}
+
+
+/* --------------------------------------------------------------------------
+   13. LIGHTBOX (artwork viewer)
+   -------------------------------------------------------------------------- */
+.lb{
+  position:fixed;inset:0;z-index:120;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  gap:8px;
+  padding:clamp(12px,2.4vw,26px);
+  background:rgba(19,18,15,.94);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.lb.open{opacity:1}
+.lb[hidden]{display:none}
+.lb::before{ /* soft glow so the framed work reads against the dark */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 52% at 50% 46%,rgba(255,255,255,.13),transparent 70%);
+}
+.lb-top{
+  display:flex;align-items:center;gap:14px;position:relative;z-index:2;
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#b9b4a9;
+}
+.lb-top .n{margin-left:auto;color:#efece6}
+.lb-close{
+  width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid rgba(239,236,230,.28);color:#efece6;border-radius:50%;
+  font-size:1.15rem;line-height:1;transition:.35s var(--ease);
+}
+.lb-close:hover{background:#efece6;color:var(--ink);transform:rotate(90deg)}
+.lb-stage{
+  position:relative;z-index:2;display:grid;place-items:center;min-height:0;
+  transition:opacity .3s var(--ease),transform .45s var(--ease);
+}
+.lb.fig-swap .lb-stage{opacity:0;transform:scale(.985)}
+.lb-figure{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  transform:scale(.955);opacity:0;transition:transform .55s var(--ease),opacity .45s var(--ease);
+  max-width:100%;
+}
+.lb.open .lb-figure{transform:none;opacity:1}
+.lb-figure .frame{padding:6px}
+.lb-figure .mat{padding:clamp(14px,2.6vw,36px)}
+.lb-figure img{
+  max-height:min(66vh,780px);
+  max-width:min(86vw,1150px);
+  width:auto;height:auto;object-fit:contain;background:#e9e6df;
+}
+.lb-cap{text-align:center;color:#efece6;max-width:60ch}
+.lb-cap .t{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.2vw,1.3rem)}
+.lb-cap .m{
+  margin-top:6px;font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:#9a958a;
+}
+.lb-nav{
+  position:relative;z-index:2;display:flex;justify-content:center;gap:14px;
+  padding-block:4px;
+}
+.lb-arrow{
+  display:inline-flex;align-items:center;gap:.7em;
+  border:1px solid rgba(239,236,230,.28);color:#efece6;border-radius:100px;
+  padding:11px 18px;
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  transition:.35s var(--ease);
+}
+.lb-arrow:hover{background:#efece6;color:var(--ink);border-color:#efece6}
+@media (min-width:900px){
+  .lb{grid-template-columns:64px minmax(0,1fr) 64px;grid-template-rows:auto 1fr auto}
+  .lb-top{grid-column:1/-1}
+  .lb-side{
+    grid-row:2;align-self:center;justify-self:center;
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(239,236,230,.24);color:#efece6;
+    display:grid;place-items:center;font-size:1rem;
+    transition:.35s var(--ease);
+  }
+  .lb-side:hover{background:#efece6;color:var(--ink)}
+  .lb-side.prev{grid-column:1}
+  .lb-side.next{grid-column:3}
+  .lb-stage{grid-column:2}
+  .lb-nav{grid-column:1/-1}
+  .lb-nav .lb-arrow.lbl{display:none}
+}
+@media (max-width:899px){.lb-side{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* lock the page behind the lightbox without a layout jump */
+html.is-locked,html.is-locked body{overflow:hidden}
+
+
+/* --------------------------------------------------------------------------
+   14. MOTION PREFERENCES
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .ticker-grp{animation:slide 46s linear infinite}
+  .ticker:hover .ticker-grp{animation-play-state:paused}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+  .work{opacity:1;transform:none}
+  .mural .l>span,.mask>span{transform:none}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#works">Skip to the artworks</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- =======================  FIXED TOP BAR  ======================= -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Your&nbsp;Name</a>
+    <nav aria-label="Sections">
+      <a href="#works">Works</a>
+      <a href="#wall-text" class="hide-s">Wall text</a>
+      <a href="#index" class="hide-s">Index</a>
+      <a href="#visit" class="hide-s">Contact</a>
+      <span class="count-pill"><span id="countTop">6</span> works</span>
+    </nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- =======================  ENTRANCE WALL  ======================= -->
+  <section class="entrance" id="top" aria-labelledby="exhibit-title">
+    <div class="wrap">
+      <div class="entrance-grid">
+
+        <div>
+          <p class="room-tag eyebrow">Gallery 01 — Permanent collection · Now showing</p>
+          <!-- The artist's name is the "vinyl lettering" on the wall. -->
+          <h1 class="mural" id="exhibit-title">
+            <span class="l"><span>Your</span></span>
+            <span class="l"><span>Name</span></span>
+          </h1>
+          <p class="tagline">
+            Selected works <span class="dot">·</span> 2019&ndash;2025 <span class="dot">·</span> Painting, photograph, work on paper
+          </p>
+        </div>
+
+        <!-- Replace the text below with your own bio. -->
+        <div class="plaque">
+          <h2>About this exhibition</h2>
+          <p>Short bio goes here. One or two sentences are enough &mdash; who you are, where you work, and what these pictures keep returning to.</p>
+          <p>All works are shown at scale on a single wall. Select any frame to view it enlarged, or walk the index below.</p>
+          <dl class="meta-rows">
+            <div><dt>Works</dt><dd id="countPlaque">Six</dd></div>
+            <div><dt>Mediums</dt><dd>Oil, pigment, silver gelatin</dd></div>
+            <div><dt>Curator</dt><dd>The artist</dd></div>
+          </dl>
+          <a class="entry" href="#works">Enter the room <span class="arw" aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+      <hr class="hang-line" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- =======================  TICKER  ======================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- =======================  THE GALLERY  ======================= -->
+  <section class="gallery" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" id="works-title">The exhibition</h2>
+        <p class="sec-note" id="worksCount">Six works</p>
+        <p class="sec-note"><em>Select a work to enlarge it</em></p>
+      </div>
+
+      <!-- The grid is generated from the ARTWORKS array in the script. -->
+      <div id="grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- =======================  WALL TEXT / STATEMENT  ======================= -->
+  <section class="statement" id="wall-text" aria-labelledby="stmt-title">
+    <div class="wrap st-grid">
+      <div class="st-rail">
+        <h2 id="stmt-title">Wall<br>text</h2>
+        <p class="stamp">Room 01 &middot; Level 2<br>Written for this hang, 2025</p>
+      </div>
+      <div class="st-body">
+        <p class="lede">Every painting in this room began as a photograph of something I could not name &mdash; a stairwell at four in the afternoon, water over a drowned street, a shirt still holding the shape of a body.</p>
+        <p>I work slowly and in small increments. A ground is laid, scraped back, laid again until the surface carries a little weather of its own. What matters to me is the moment a picture stops describing and starts being a fact on the wall: not a window, an object.</p>
+        <p>The works are hung in the order they were finished rather than by subject, so you can watch the palette drain out of them across the decade, from pigment-heavy and literal to something quieter and closer to paper.</p>
+        <blockquote class="pull">&ldquo;I am not interested in what a picture shows. I am interested in how long it takes you to look away.&rdquo;</blockquote>
+        <p>Recent exhibitions include group presentations in Rotterdam and Kyoto, and a solo room in the north gallery of a former grain store. Works are available directly from the studio; enquiries about loans and reproduction are welcome.</p>
+        <p class="sig">&mdash; Your Name, studio, 2025</p>
+        <ul class="tags" aria-label="Media and themes">
+          <li>Oil on linen</li><li>Pigment on paper</li><li>Silver gelatin</li>
+          <li>Light</li><li>Water</li><li>Interior</li><li>Repetition</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  INDEX OF WORKS  ======================= -->
+  <section class="index" id="index" aria-labelledby="idx-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" id="idx-title">Index</h2>
+        <p class="sec-note">Catalogue raisonn&eacute;, in order of hanging</p>
+        <p class="sec-note"><em>Enter to open</em></p>
+      </div>
+      <!-- Rows are generated from the same ARTWORKS array. -->
+      <div id="indexList" class="index-list" role="list"></div>
+    </div>
+  </section>
+
+  <!-- =======================  VISITING / CONTACT  ======================= -->
+  <section class="visit on-dark" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visiting information</p>
+        <h2 id="visit-title">Enquiries<br>&amp; visits</h2>
+        <p class="note">The gallery above is always open. The studio, less so &mdash; write first and we will find an hour when the light is right.</p>
+      </div>
+      <div>
+        <dl class="dl">
+          <div><dt>Email</dt><dd><a href="mailto:hello@yourname.studio">hello@yourname.studio</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/yourhandle" rel="noopener">@yourhandle</a></dd></div>
+          <div><dt>Studio</dt><dd>Unit 4, Old Grain Store<br>City, Country</dd></div>
+          <div><dt>Hours</dt><dd>Thursday&ndash;Saturday, 11&ndash;17<br>Or by appointment</dd></div>
+          <div><dt>Representation</dt><dd>Placeholder Gallery, City</dd></div>
+        </dl>
+        <p class="fine">Reproductions &amp; loans: please include dimensions, dates and intended use.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =======================  FOOTER  ======================= -->
+<footer>
+  <div class="wrap">
+  <p class="wordmark">Your&nbsp;Name</p>
+  <div class="foot-bar">
+    <span>&copy; <span id="year">2025</span> Your Name. All works the property of the artist.</span>
+    <a href="#works">Back to the gallery</a>
+    <a href="#top">Top of wall</a>
+    <span class="grow">Built with plain HTML, CSS &amp; JavaScript</span>
+  </div>
+  </div>
+</footer>
+
+<!-- =======================  LIGHTBOX  ======================= -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" hidden>
+  <div class="lb-top">
+    <span id="lbCounter">01 / 06</span>
+    <span class="n" id="lbHint">&larr; &rarr; to navigate · Esc to close</span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close viewer">&times;</button>
+  </div>
+  <button class="lb-side prev" id="lbPrev" type="button" aria-label="Previous artwork">&larr;</button>
+  <button class="lb-side next" id="lbNext" type="button" aria-label="Next artwork">&rarr;</button>
+  <div class="lb-stage" id="lbStage">
+    <figure class="lb-figure" id="lbFigure">
+      <div class="frame"><div class="mat"><img id="lbImg" alt=""></div></div>
+      <figcaption class="lb-cap">
+        <p class="t" id="lbTitle"></p>
+        <p class="m" id="lbMeta"></p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="lb-nav">
+    <button class="lb-arrow" id="lbPrevM" type="button"><span aria-hidden="true">&larr;</span> Previous</button>
+    <button class="lb-arrow lbl" id="lbNextM" type="button">Next <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  <p class="sr" id="lbLive" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+/* ==========================================================================
+   === EDIT YOUR ARTWORKS HERE ===
+   Add, remove or reorder objects below — the grid, the index list, the
+   ticker, the counters and the lightbox are ALL built from this one array.
+   Only three fields per work:
+     title : string   — shown on the wall label and in the lightbox
+     year  : string   — shown muted under the title (a date, or "c. 1998")
+     image : string   — a file path ("art/work-01.jpg") or a full URL
+   ========================================================================== */
+const ARTWORKS = [
+  { title: "Still Water, No. 4",        year: "2023", image: "https://picsum.photos/seed/museum-stillwater/900/1200"  },
+  { title: "Study for a Northern Room", year: "2021", image: "https://picsum.photos/seed/museum-northernroom/1200/900" },
+  { title: "Ochre Field at Dusk",       year: "2024", image: "https://picsum.photos/seed/museum-ochrefield/1000/1250" },
+  { title: "The Long Afternoon",        year: "2019", image: "https://picsum.photos/seed/museum-longafternoon/1200/800" },
+  { title: "Salt Print (Self-Portrait)",year: "2022", image: "https://picsum.photos/seed/museum-saltprint/860/1180"   },
+  { title: "Untitled (Blue Interiors)", year: "2025", image: "https://picsum.photos/seed/museum-blueinteriors/1100/1100" }
+];
+/* === END OF YOUR ARTWORKS === */
+
+
+/* --------------------------------------------------------------------------
+   Everything below is plumbing. You should not need to edit it.
+   -------------------------------------------------------------------------- */
+(function () {
+  "use strict";
+
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FINE_POINTER = window.matchMedia("(pointer:fine)").matches;
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const pad = (n) => String(n).padStart(2, "0");
+  const words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"];
+  const countWord = (n) => (words[n] ? words[n] + (n > 1 ? " works" : " work") : n + " works");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+  /* ---------- 1. Build the gallery wall ------------------------------- */
+  const grid = $("#grid");
+
+  ARTWORKS.forEach((work, i) => {
+    const item = document.createElement("div");
+    item.className = "work";
+    item.setAttribute("role", "listitem");
+    item.dataset.index = i;
+
+    item.innerHTML =
+      '<div class="lift">' +
+        '<button class="work-btn" type="button" aria-label="Enlarge ' + esc(work.title) + ', ' + esc(work.year) + '">' +
+          '<div class="frame"><div class="mat">' +
+            '<img class="art" src="' + esc(work.image) + '" ' +
+                 'alt="Artwork: ' + esc(work.title) + ", " + esc(work.year) + '" ' +
+                 'loading="lazy" decoding="async" width="1000" height="1000">' +
+          '</div></div>' +
+          '<div class="label">' +
+            '<span class="num" aria-hidden="true">' + pad(i + 1) + '</span>' +
+            '<span class="label-txt">' +
+              '<span class="mask"><span class="label-title">' + esc(work.title) + '</span></span>' +
+              '<span class="mask"><span>' + esc(work.year) + '</span></span>' +
+              '<span class="hint"><span>Select to enlarge</span></span>' +
+            '</span>' +
+          '</div>' +
+        '</button>' +
+      '</div>';
+
+    grid.appendChild(item);
+    item.querySelector(".work-btn").addEventListener("click", () => openLightbox(i, item.querySelector(".work-btn")));
+  });
+
+  /* ---------- 2. Build the index list (same data) --------------------- */
+  const indexList = $("#indexList");
+  ARTWORKS.forEach((work, i) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "idx-row";
+    row.setAttribute("role", "listitem");
+    row.dataset.index = i;
+    row.innerHTML =
+      '<span class="i">' + pad(i + 1) + '</span>' +
+      '<span class="t"><em>' + esc(work.title) + '</em></span>' +
+      '<span class="y">' + esc(work.year) + '</span>';
+    indexList.appendChild(row);
+    row.addEventListener("click", () => openLightbox(i, row));
+  });
+
+  /* ---------- 3. Ticker + counters (also from the array) -------------- */
+  const ticker = $("#ticker");
+  const line = ARTWORKS.map((w, i) =>
+    "<b>" + pad(i + 1) + "</b> &nbsp;" + esc(w.title) + " <i>&mdash; " + esc(w.year) + "</i>"
+  ).join(' <i>&diams;</i> ');
+
+  function tickerGroup() {
+    const g = document.createElement("div");
+    g.className = "ticker-grp";
+    g.innerHTML =
+      "<span>Exhibition index</span> <i>&diams;</i> " + line +
+      ' <i>&diams;</i> <span>' + ARTWORKS.length + ' works on this wall</span> <i>&diams;</i> ' +
+      "<span>Select to enlarge</span> <i>&diams;</i> " + line + " <i>&diams;</i>";
+    return g;
+  }
+  if (ticker) { ticker.appendChild(tickerGroup()); ticker.appendChild(tickerGroup()); }
+
+  $("#countTop").textContent = ARTWORKS.length;
+  $("#countPlaque").textContent = countWord(ARTWORKS.length);
+  $("#worksCount").textContent = countWord(ARTWORKS.length);
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- 4. Reveal on scroll (IntersectionObserver) -------------- */
+  const revealables = document.querySelectorAll(".work, .mural");
+  if (REDUCED || !("IntersectionObserver" in window)) {
+    revealables.forEach((el) => el.classList.add("in"));
+  } else {
+    // stagger the works so the wall "hangs" itself as you scroll
+    const seen = new WeakSet();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || seen.has(entry.target)) return;
+        seen.add(entry.target);
+        const siblings = Array.prototype.filter.call(
+          entry.target.parentNode.children, (c) => c.classList.contains("work")
+        );
+        const col = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = (Math.max(col, 0) % 3) * 110 + "ms";
+        requestAnimationFrame(() => entry.target.classList.add("in"));
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+    revealables.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- 5. Top bar state + scroll progress --------------------- */
+  const bar = $("#topbar"), progress = $("#progress");
+  let raf = null;
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.classList.toggle("is-stuck", y > 12);
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+      raf = null;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- 6. Cursor-following thumbnail on the index ------------- */
+  if (FINE_POINTER && !REDUCED) {
+    const thumb = document.createElement("div");
+    thumb.className = "idx-thumb";
+    thumb.setAttribute("aria-hidden", "true");
+    thumb.innerHTML = '<img alt="">';
+    document.body.appendChild(thumb);
+    const tImg = thumb.querySelector("img");
+    let tx = 0, ty = 0, cx = 0, cy = 0, loop = null;
+
+    function follow() {
+      cx += (tx - cx) * 0.14;   // gentle lag, like a held print
+      cy += (ty - cy) * 0.14;
+      thumb.style.transform = "translate(" + cx + "px," + cy + "px) " +
+                              (thumb.classList.contains("on") ? "translate(-50%,-50%) scale(1)" : "translate(-50%,-50%) scale(.88)");
+      loop = requestAnimationFrame(follow);
+    }
+
+    indexList.querySelectorAll(".idx-row").forEach((row) => {
+      row.addEventListener("pointerenter", () => {
+        const w = ARTWORKS[+row.dataset.index];
+        tImg.src = w.image;
+        tImg.alt = "";
+        thumb.classList.add("on");
+        if (!loop) loop = requestAnimationFrame(follow);
+      });
+      row.addEventListener("pointerleave", () => thumb.classList.remove("on"));
+      row.addEventListener("pointermove", (e) => { tx = e.clientX + 130; ty = e.clientY; });
+    });
+    document.addEventListener("pointerdown", () => thumb.classList.remove("on"));
+  }
+
+  /* ====================================================================
+     7. LIGHTBOX — enlarge, navigate, close, swipe, keyboard
+     ==================================================================== */
+  const lb      = $("#lightbox");
+  const lbImg   = $("#lbImg");
+  const lbTitle = $("#lbTitle");
+  const lbMeta  = $("#lbMeta");
+  const lbCount = $("#lbCounter");
+  const lbLive  = $("#lbLive");
+  const lbClose = $("#lbClose");
+  const stage   = $("#lbStage");
+
+  let current = 0;
+  let lastFocus = null;
+  let scrollLockPad = 0;
+
+  function fill(i) {
+    const w = ARTWORKS[i];
+    lbImg.src = w.image;
+    lbImg.alt = "Enlarged artwork: " + w.title + ", " + w.year;
+    lbTitle.textContent = w.title;
+    lbMeta.textContent = pad(i + 1) + " of " + pad(ARTWORKS.length) + " · " + w.year;
+    lbCount.textContent = pad(i + 1) + " / " + pad(ARTWORKS.length);
+    lbLive.textContent = w.title + ", " + w.year + ". Work " + (i + 1) + " of " + ARTWORKS.length + ".";
+  }
+
+  function preload(i) {
+    const w = ARTWORKS[(i + ARTWORKS.length) % ARTWORKS.length];
+    const img = new Image();
+    img.src = w.image;
+  }
+
+  function openLightbox(i, trigger) {
+    current = i;
+    lastFocus = trigger || document.activeElement;
+    fill(i);
+
+    // freeze the page behind without the scrollbar making the layout jump
+    scrollLockPad = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add("is-locked");
+    if (scrollLockPad > 0) document.body.style.paddingRight = scrollLockPad + "px";
+
+    lb.hidden = false;
+    requestAnimationFrame(() => lb.classList.add("open"));
+    document.addEventListener("keydown", onKey);
+    lb.addEventListener("touchstart", onTouch, { passive: true });
+    lb.addEventListener("touchend", onTouchEnd, { passive: true });
+    lbClose.focus({ preventScroll: true });
+    preload(i + 1); preload(i - 1);
+  }
+
+  function closeLightbox() {
+    lb.classList.remove("open");
+    document.removeEventListener("keydown", onKey);
+    lb.removeEventListener("touchstart", onTouch);
+    lb.removeEventListener("touchend", onTouchEnd);
+    const done = () => { lb.hidden = true; };
+    REDUCED ? done() : setTimeout(done, 420);
+    document.documentElement.classList.remove("is-locked");
+    document.body.style.paddingRight = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function show(i) {
+    const next = (i + ARTWORKS.length) % ARTWORKS.length;
+    if (next === current) return;
+    current = next;
+    lb.classList.add("fig-swap");
+    // swap the image behind a quick fade, then settle
+    setTimeout(() => { fill(next); lb.classList.remove("fig-swap"); }, REDUCED ? 0 : 160);
+    preload(next + 1); preload(next - 1);
+  }
+  const nextWork = () => show(current + 1);
+  const prevWork = () => show(current - 1);
+
+  function onKey(e) {
+    switch (e.key) {
+      case "Escape":     e.preventDefault(); closeLightbox(); break;
+      case "ArrowRight": e.preventDefault(); nextWork(); break;
+      case "ArrowLeft":  e.preventDefault(); prevWork(); break;
+      case "Home":       e.preventDefault(); show(0); break;
+      case "End":        e.preventDefault(); show(ARTWORKS.length - 1); break;
+      case "Tab": {      // simple focus trap
+        const f = [lbClose, $("#lbPrev"), $("#lbNext"), $("#lbPrevM"), $("#lbNextM")];
+        const idx = f.indexOf(document.activeElement);
+        if (idx === -1) { e.preventDefault(); f[0].focus(); return; }
+        const step = e.shiftKey ? -1 : 1;
+        e.preventDefault();
+        f[(idx + step + f.length) % f.length].focus();
+        break;
+      }
+    }
+  }
+
+  /* swipe left / right on touch devices */
+  let sx = 0, sy = 0;
+  function onTouch(e) { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }
+  function onTouchEnd(e) {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? nextWork() : prevWork());
+    else if (dy > 76) closeLightbox();   // drag down to dismiss
+  }
+
+  /* clicking the dark backdrop (outside the framed work) closes */
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb || e.target === stage) closeLightbox();
+  });
+  lbClose.addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", prevWork);
+  $("#lbNext").addEventListener("click", nextWork);
+  $("#lbPrevM").addEventListener("click", prevWork);
+  $("#lbNextM").addEventListener("click", nextWork);
+})();
+</script>
+</body>
+</html>

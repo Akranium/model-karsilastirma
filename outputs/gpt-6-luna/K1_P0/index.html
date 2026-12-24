@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171512" />
+  <title>Kişisel Galeri — Seçki</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #25221d;
+      --muted: #81796e;
+      --paper: #eae3d7;
+      --paper-light: #f3eee5;
+      --gold: #b4945c;
+      --room: #1b1916;
+      --room-light: #28241f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      height: 76px;
+      padding: 0 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper-light);
+      border-bottom: 1px solid rgba(37, 34, 29, .12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 32px;
+      color: #6f685e;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topbar nav a:hover { color: var(--ink); }
+
+    .hero {
+      min-height: 380px;
+      padding: 82px 8vw 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(90deg, rgba(234, 227, 215, .97), rgba(234, 227, 215, .76)),
+        url("https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1800&q=85") center 43% / cover;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #8a7047;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    .hero h1 {
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 500;
+      line-height: .95;
+      letter-spacing: -.035em;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin-bottom: 28px;
+      color: #625b51;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hero-link {
+      width: fit-content;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--gold);
+      color: #54452f;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .gallery-room {
+      position: relative;
+      padding: 68px 7vw 84px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(129, 102, 65, .13), transparent 58%),
+        var(--room);
+      color: #eee7dc;
+    }
+
+    .gallery-room::before,
+    .gallery-room::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(180, 148, 92, .13);
+      content: "";
+    }
+
+    .gallery-room::before { left: 3.5vw; }
+    .gallery-room::after { right: 3.5vw; }
+
+    .section-heading {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto 38px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      margin-bottom: 5px;
+      color: #a59a89;
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+
+    .gallery {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px 34px;
+    }
+
+    .artwork {
+      min-width: 0;
+      cursor: zoom-in;
+      text-align: left;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+    }
+
+    .frame {
+      position: relative;
+      padding: 10px;
+      background: linear-gradient(135deg, #d4bd86, #79603a 18%, #c4a66a 32%, #765c35 48%, #d8c18b 65%, #82673e 82%, #c4a66a);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, .42),
+        inset 0 0 0 1px rgba(255, 238, 187, .42);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .frame::before {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(59, 42, 19, .75);
+      content: "";
+      pointer-events: none;
+    }
+
+    .mat {
+      padding: 10px;
+      background: #e5d9c4;
+      box-shadow: inset 0 0 0 1px rgba(85, 68, 44, .24);
+    }
+
+    .mat img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #37312a;
+      filter: saturate(.83);
+      transition: filter .3s ease;
+    }
+
+    .artwork:hover .frame {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, .5);
+    }
+
+    .artwork:hover .mat img { filter: saturate(1); }
+
+    .caption {
+      padding: 17px 2px 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .caption h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .caption span {
+      flex: 0 0 auto;
+      color: #a99b84;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .artist {
+      margin: 5px 0 0 2px;
+      color: #a99f91;
+      font-size: 12px;
+    }
+
+    .about {
+      padding: 68px 8vw 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      background: var(--paper-light);
+    }
+
+    .about h2 {
+      margin-bottom: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 37px;
+      font-weight: 500;
+    }
+
+    .about p {
+      max-width: 570px;
+      margin-bottom: 0;
+      color: #71695f;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .signature {
+      color: #8f744a;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 22px 7vw;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      background: #211e19;
+      color: #a59a89;
+      font-size: 11px;
+      letter-spacing: .06em;
+    }
+
+    dialog {
+      width: min(900px, calc(100% - 32px));
+      max-height: 92vh;
+      padding: 12px;
+      border: 1px solid rgba(180, 148, 92, .7);
+      background: #171512;
+      color: #eee7dc;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+    }
+
+    dialog::backdrop { background: rgba(9, 8, 7, .85); }
+
+    dialog img {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .dialog-caption {
+      padding: 13px 4px 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dialog-caption h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .close-button {
+      border: 1px solid #75664e;
+      padding: 8px 12px;
+      background: transparent;
+      color: #eee7dc;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 800px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 22px; }
+      .topbar { padding: 0 5vw; }
+      .gallery-room { padding-right: 6vw; padding-left: 6vw; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { height: 66px; }
+      .topbar nav { gap: 16px; font-size: 10px; }
+      .brand { font-size: 19px; }
+      .hero { min-height: 350px; padding: 66px 7vw; }
+      .gallery { grid-template-columns: 1fr; gap: 34px; }
+      .gallery-room { padding: 54px 8vw 64px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .about { align-items: start; flex-direction: column; padding: 54px 8vw; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kişisel Galeri ana sayfa">
+      <span class="brand-mark">G</span>
+      <span>Kişisel Galeri</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#koleksiyon">Koleksiyon</a>
+      <a href="#hakkinda">Hakkında</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Özel koleksiyon · 2025</p>
+      <h1>Işığın ve anların<br />izinde.</h1>
+      <p class="hero-copy">
+        Her kare, kendi hikâyesini taşır. Bu küçük seçki; görülmeye değer
+        anları, kişisel bir galeri sessizliğinde bir araya getiriyor.
+      </p>
+      <a class="hero-link" href="#koleksiyon">Koleksiyonu keşfet&nbsp; ↓</a>
+    </section>
+
+    <section class="gallery-room" id="koleksiyon">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Duvar 01 — Seçkiden eserler</p>
+          <h2>Galeride</h2>
+        </div>
+        <p>Görselleri büyütmek için üzerlerine tıklayın</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="about" id="hakkinda">
+      <div>
+        <p class="eyebrow">Bu galeri hakkında</p>
+        <h2>Anılar, özenle çerçevelendi.</h2>
+        <p>
+          Burası fotoğraflarını sergilemen için hazırlanmış kişisel bir alan.
+          Eser adlarını, açıklamaları ve görselleri kendi koleksiyonuna göre
+          kolayca değiştirebilirsin.
+        </p>
+      </div>
+      <div class="signature">İyi seyirler.</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2025 Kişisel Galeri</span>
+    <span>Özenle düzenlenmiş bir fotoğraf seçkisi</span>
+  </footer>
+
+  <dialog id="artworkDialog" aria-label="Büyütülmüş görsel">
+    <img id="dialogImage" src="" alt="" />
+    <div class="dialog-caption">
+      <h2 id="dialogTitle"></h2>
+      <button class="close-button" id="closeDialog" type="button">Kapat ✕</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Kendi fotoğraflarını eklemek için image adreslerini ve eser bilgilerini değiştir.
+    const artworks = [
+      {
+        title: "Sessiz Sabah",
+        artist: "Kişisel arşiv",
+        year: "2024",
+        image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85",
+        alt: "Dağların ardında sakin bir göl manzarası"
+      },
+      {
+        title: "Maviye Yolculuk",
+        artist: "Kişisel arşiv",
+        year: "2023",
+        image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85",
+        alt: "Kıyıya vuran mavi deniz dalgaları"
+      },
+      {
+        title: "Işık ve Gölge",
+        artist: "Kişisel arşiv",
+        year: "2024",
+        image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85",
+        alt: "Gün doğumunda ağaçların arasından süzülen ışık"
+      },
+      {
+        title: "Eski Sokaklar",
+        artist: "Kişisel arşiv",
+        year: "2022",
+        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85",
+        alt: "Akşam ışığında şehir ve sokak manzarası"
+      },
+      {
+        title: "Doğanın Ritmi",
+        artist: "Kişisel arşiv",
+        year: "2024",
+        image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",
+        alt: "Yoğun yeşillikler içindeki orman"
+      },
+      {
+        title: "Sonbahar Notları",
+        artist: "Kişisel arşiv",
+        year: "2023",
+        image: "https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1000&q=85",
+        alt: "Sonbahar renklerine bürünmüş ağaçlar"
+      }
+    ];
+
+    const gallery = document.querySelector("#gallery");
+    const dialog = document.querySelector("#artworkDialog");
+    const dialogImage = document.querySelector("#dialogImage");
+    const dialogTitle = document.querySelector("#dialogTitle");
+
+    artworks.forEach((artwork) => {
+      const button = document.createElement("button");
+      button.className = "artwork";
+      button.type = "button";
+      button.setAttribute("aria-label", `${artwork.title} eserini büyüt`);
+
+      button.innerHTML = `
+        <div class="frame">
+          <div class="mat">
+            <img src="${artwork.image}" alt="${artwork.alt}" loading="lazy">
+          </div>
+        </div>
+        <div class="caption">
+          <h3>${artwork.title}</h3>
+          <span>${artwork.year}</span>
+        </div>
+        <p class="artist">${artwork.artist}</p>
+      `;
+
+      button.addEventListener("click", () => {
+        dialogImage.src = artwork.image;
+        dialogImage.alt = artwork.alt;
+        dialogTitle.textContent = `${artwork.title} · ${artwork.year}`;
+        dialog.showModal();
+      });
+
+      gallery.appendChild(button);
+    });
+
+    document.querySelector("#closeDialog").addEventListener("click", () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>

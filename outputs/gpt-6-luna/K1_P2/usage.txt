@@ -1,0 +1,16 @@
+model: openrouter/openai/gpt-6-luna
+input_tokens: 1015
+output_tokens: 5490
+reasoning_tokens: 870
+cached_input_tokens: 0
+sure_sn: 34.5
+baslangic_utc: 2026-12-24T16:08:05.577043+00:00
+yontem: llm prompt (OpenRouter)
+llm_ham_cikti: Token usage: 1,015 input, 5,490 output, {"input_tokens_details": {"cache_write_tokens": null, "cached_tokens": 0, "cache_write_tokens_details": null}, "output_tokens_details": {"reasoning_tokens": 870}}
+
+# maliyet
+maliyet_usd: 0.0028465
+liste_fiyat_hesabi_usd: 0.002847
+fiyat_girdi_usd_per_M: 0.1
+fiyat_cikti_usd_per_M: 0.5
+maliyet_kaynagi: OpenRouter'ın faturaladığı gerçek tutar (llm loglarındaki usage.cost)

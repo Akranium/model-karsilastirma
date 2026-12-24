@@ -1,0 +1,16 @@
+model: openrouter/deepseek/deepseek-v4.1-flash-1214
+input_tokens: 1252
+output_tokens: 17406
+reasoning_tokens: 16939
+cached_input_tokens: 0
+sure_sn: 142.7
+baslangic_utc: 2026-12-24T16:11:02.563079+00:00
+yontem: llm prompt (OpenRouter)
+llm_ham_cikti: Token usage: 1,252 input, 17,406 output, {"input_tokens_details": {"cache_write_tokens": null, "cached_tokens": 0, "cache_write_tokens_details": null}, "output_tokens_details": {"reasoning_tokens": 16939}}
+
+# maliyet
+maliyet_usd: 0.006137172
+liste_fiyat_hesabi_usd: 0.001766
+fiyat_girdi_usd_per_M: 0.02
+fiyat_cikti_usd_per_M: 0.1
+maliyet_kaynagi: OpenRouter'ın faturaladığı gerçek tutar (llm loglarındaki usage.cost)

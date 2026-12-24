@@ -1,0 +1,25 @@
+model: claude-opus-5-5
+input_tokens: 140417
+output_tokens: 8722
+reasoning_tokens: 1028
+cached_input_tokens: 85500
+cache_write_input_tokens: 54911
+api_istek_sayisi: 3
+sure_sn: 75.1
+karsilastirilabilir_sure_sn: 67.9  # sadece yanıtı üreten API isteğinin süresi (dosya okuma ve rapor adımları hariç)
+baslangic_utc: 2026-12-24T16:04:45.617000+00:00
+yontem: Claude Code alt ajanı (Read + Write, başka araç yok)
+not: Girdi tokenlarına Claude Code sistem promptu ve araç tanımları dahildir; diğer modellerle doğrudan karşılaştırılamaz.
+
+# maliyet
+api_esdegeri_maliyet_usd: 0.466119
+karsilastirilabilir_api_maliyeti_usd: 0.180068
+fiyat_girdi_usd_per_M: 4
+fiyat_cikti_usd_per_M: 20
+fiyat_cache_okuma_usd_per_M: 0.2
+fiyat_cache_yazma_5dk_usd_per_M: 5
+fiyat_cache_yazma_1saat_usd_per_M: 8
+cache_yazma_5dk_tokens: 54911
+cache_yazma_1saat_tokens: 0
+maliyet_kaynagi: Anthropic resmi API fiyatları (platform.claude.com/docs/en/about-claude/pricing, 24.12.2026) × ajanın tüm API istekleri. Alt ajan token başına faturalanmadı; bu tutar gerçek harcama değil, aynı istekler Claude API ile yapılsaydı oluşacak tutardır. Claude Code sistem promptu ve önbellek dahil.
+karsilastirilabilir_not: Sistem promptu olmadan, prompt tek mesaj olarak gönderilseydi: girdi ≈ GPT-6 Luna'nın aynı prompt için girdi token sayısı (yaklaşık), çıktı = gerçek çıkış tokenları

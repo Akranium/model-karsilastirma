@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conway's Game of Life</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #222;
+      color: #eee;
+      font: 16px system-ui, sans-serif;
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    p { margin: 8px auto 16px; max-width: 620px; color: #ccc; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    button, select {
+      padding: 8px 12px;
+      border: 1px solid #777;
+      border-radius: 5px;
+      background: #333;
+      color: #eee;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    canvas {
+      display: block;
+      width: min(90vw, 600px);
+      height: min(90vw, 600px);
+      margin: 0 auto;
+      background: #000;
+      border: 1px solid #777;
+      touch-action: none;
+    }
+
+    #status { margin-top: 10px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Conway's Game of Life</h1>
+  <p>
+    Başlamadan önce hücreleri değiştirmek için karelere tıkla.
+    Oyun başladıktan sonra düzenleme için Sıfırla'ya bas.
+  </p>
+
+  <div class="controls">
+    <button id="startBtn">Başlat</button>
+    <button id="stepBtn">Bir tur ilerlet</button>
+    <button id="randomBtn">Rastgele oluştur</button>
+    <button id="resetBtn">Sıfırla</button>
+
+    <label for="speed">Hız:</label>
+    <select id="speed">
+      <option value="500">Yavaş</option>
+      <option value="250" selected>Normal</option>
+      <option value="100">Hızlı</option>
+    </select>
+  </div>
+
+  <canvas id="board" aria-label="50'e 50 oyun ızgarası"></canvas>
+  <div id="status">Tur: 0</div>
+
+  <script>
+    "use strict";
+
+    const SIZE = 50;
+    const PADDED_SIZE = SIZE + 2; // Görünmeyen bir karelik sınır
+    const CELL_COUNT = PADDED_SIZE * PADDED_SIZE;
+    const CANVAS_SIZE = 600;
+
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    const startBtn = document.getElementById("startBtn");
+    const stepBtn = document.getElementById("stepBtn");
+    const randomBtn = document.getElementById("randomBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const speedSelect = document.getElementById("speed");
+    const status = document.getElementById("status");
+
+    let cells = new Uint8Array(CELL_COUNT);
+    let next = new Uint8Array(CELL_COUNT);
+    let generation = 0;
+    let hasStarted = false;
+    let running = false;
+    let timer = null;
+
+    // Canvas'ı yüksek piksel yoğunluklu ekranlarda da net göster.
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = CANVAS_SIZE * dpr;
+    canvas.height = CANVAS_SIZE * dpr;
+    ctx.scale(dpr, dpr);
+
+    function index(row, col) {
+      return row * PADDED_SIZE + col;
+    }
+
+    function draw() {
+      const cellSize = CANVAS_SIZE / SIZE;
+
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+      ctx.fillStyle = "#fff";
+      for (let row = 1; row <= SIZE; row++) {
+        for (let col = 1; col <= SIZE; col++) {
+          if (cells[index(row, col)]) {
+            ctx.fillRect(
+              (col - 1) * cellSize,
+              (row - 1) * cellSize,
+              cellSize,
+              cellSize
+            );
+          }
+        }
+      }
+
+      // Hücre ızgarası
+      ctx.beginPath();
+      ctx.strokeStyle = "#333";
+      ctx.lineWidth = 0.5;
+
+      for (let i = 0; i <= SIZE; i++) {
+        const pos = i * cellSize;
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, CANVAS_SIZE);
+        ctx.moveTo(0, pos);
+        ctx.lineTo(CANVAS_SIZE, pos);
+      }
+      ctx.stroke();
+
+      status.textContent = `Tur: ${generation}`;
+    }
+
+    function updateControls() {
+      startBtn.textContent = !hasStarted
+        ? "Başlat"
+        : running ? "Duraklat" : "Devam et";
+
+      stepBtn.disabled = running;
+      randomBtn.disabled = hasStarted;
+    }
+
+    function step() {
+      // next.fill(0), PADDED_SIZE'lık görünmez sınırın ölü kalmasını sağlar.
+      next.fill(0);
+
+      for (let row = 1; row <= SIZE; row++) {
+        for (let col = 1; col <= SIZE; col++) {
+          const i = index(row, col);
+          let neighbors = 0;
+
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              if (dr !== 0 || dc !== 0) {
+                neighbors += cells[index(row + dr, col + dc)];
+              }
+            }
+          }
+
+          if (cells[i]) {
+            // Canlı hücre, iki veya üç komşuyla yaşar.
+            next[i] = (neighbors === 2 || neighbors === 3) ? 1 : 0;
+          } else {
+            // Ölü hücre, tam üç komşuyla canlanır.
+            next[i] = neighbors === 3 ? 1 : 0;
+          }
+        }
+      }
+
+      [cells, next] = [next, cells];
+      generation++;
+      draw();
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(step, Number(speedSelect.value));
+    }
+
+    startBtn.addEventListener("click", () => {
+      if (!hasStarted) hasStarted = true;
+      running = !running;
+
+      if (running) startTimer();
+      else clearInterval(timer);
+
+      updateControls();
+    });
+
+    stepBtn.addEventListener("click", () => {
+      if (running) return;
+      hasStarted = true;
+      step();
+      updateControls();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      clearInterval(timer);
+      timer = null;
+      cells = new Uint8Array(CELL_COUNT);
+      next = new Uint8Array(CELL_COUNT);
+      generation = 0;
+      hasStarted = false;
+      running = false;
+      draw();
+      updateControls();
+    });
+
+    randomBtn.addEventListener("click", () => {
+      if (hasStarted) return;
+
+      cells.fill(0);
+      for (let row = 1; row <= SIZE; row++) {
+        for (let col = 1; col <= SIZE; col++) {
+          cells[index(row, col)] = Math.random() < 0.25 ? 1 : 0;
+        }
+      }
+      draw();
+    });
+
+    speedSelect.addEventListener("change", () => {
+      if (running) startTimer();
+    });
+
+    canvas.addEventListener("click", (event) => {
+      if (hasStarted) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const col = Math.floor((event.clientX - rect.left) / rect.width * SIZE) + 1;
+      const row = Math.floor((event.clientY - rect.top) / rect.height * SIZE) + 1;
+
+      if (row >= 1 && row <= SIZE && col >= 1 && col <= SIZE) {
+        const i = index(row, col);
+        cells[i] = cells[i] ? 0 : 1;
+        draw();
+      }
+    });
+
+    draw();
+    updateControls();
+  </script>
+</body>
+</html>

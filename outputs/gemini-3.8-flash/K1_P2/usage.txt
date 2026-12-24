@@ -1,0 +1,16 @@
+model: openrouter/google/gemini-3.8-flash
+input_tokens: 1064
+output_tokens: 10011
+reasoning_tokens: 3399
+cached_input_tokens: 0
+sure_sn: 64.5
+baslangic_utc: 2026-12-24T16:09:24.611591+00:00
+yontem: llm prompt (OpenRouter)
+llm_ham_cikti: Token usage: 1,064 input, 10,011 output, {"input_tokens_details": {"cache_write_tokens": 0, "cached_tokens": 0, "cache_write_tokens_details": null}, "output_tokens_details": {"reasoning_tokens": 3399}}
+
+# maliyet
+maliyet_usd: 0.03833925
+liste_fiyat_hesabi_usd: 0.042173
+fiyat_girdi_usd_per_M: 0.825
+fiyat_cikti_usd_per_M: 4.125
+maliyet_kaynagi: OpenRouter'ın faturaladığı gerçek tutar (llm loglarındaki usage.cost)

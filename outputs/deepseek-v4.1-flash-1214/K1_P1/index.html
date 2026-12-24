@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leyla Aksoy — Sessiz Yüzeyler</title>
+<meta name="description" content="Leyla Aksoy'un Sessiz Yüzeyler sergisi: duvara asılmış eserler, müze künyeleri ve sanatçı hakkında bilgiler.">
+
+<!-- Zarif serif yazı tipi (internet yoksa sistem serifine düşer) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   ESER VERİSİ
+   ---------------------------------------------------------------------
+   Yeni eser eklemek için yalnızca aşağıdaki diziyi düzenleyin.
+     dosya     : "images/" klasöründeki dosya adı (örn. "eser1.jpg")
+                 veya doğrudan tam bir URL (yer tutucular için)
+     baslik    : eserin adı
+     yil       : yıl
+     teknik    : teknik bilgisi
+     olcu      : ölçüler
+     aciklama  : lightbox'ta görünen kısa açıklama
+     cerceve   : (isteğe bağlı) "altin" | "ahsap" | "siyah"
+                 belirtilmezse "altin" kullanılır
+   ===================================================================== */
+const ESERLER = [
+  {
+    dosya: "https://picsum.photos/seed/galeri-sabah-sisi/800/1000",
+    baslik: "Sabah Sisi",
+    yil: "2024",
+    teknik: "Tuval üzerine yağlı boya",
+    olcu: "50 × 65 cm",
+    aciklama: "Gün doğmadan hemen önce suyun yüzeyinde asılı kalan sisi, neredeyse tek bir renk tonuyla kuran sessiz bir kompozisyon.",
+    cerceve: "altin"
+  },
+  {
+    dosya: "https://picsum.photos/seed/galeri-kiyida-aksam/1200/800",
+    baslik: "Kıyıda Akşam",
+    yil: "2023",
+    teknik: "Tuval üzerine yağlı boya",
+    olcu: "80 × 55 cm",
+    aciklama: "Gün batımında kıyı çizgisinin kaybolduğu an; sıcak tonların soğuk maviye karıştığı geniş bir yüzey.",
+    cerceve: "ahsap"
+  },
+  {
+    dosya: "https://picsum.photos/seed/galeri-sessiz-oda/900/900",
+    baslik: "Sessiz Oda",
+    yil: "2024",
+    teknik: "Karışık teknik, tuval",
+    olcu: "60 × 60 cm",
+    aciklama: "Boş bir odanın köşesinde biriken ışığı ve gölgeyi katmanlar hâlinde işleyen deneysel bir çalışma.",
+    cerceve: "siyah"
+  },
+  {
+    dosya: "https://picsum.photos/seed/galeri-kis-isigi/800/1100",
+    baslik: "Kış Işığı",
+    yil: "2022",
+    teknik: "Tuval üzerine yağlı boya",
+    olcu: "45 × 62 cm",
+    aciklama: "Karla kaplı bir bahçeye düşen soluk öğleden sonra ışığı; figürden çok, ışığın kendisi üzerine.",
+    cerceve: "ahsap"
+  },
+  {
+    dosya: "https://picsum.photos/seed/galeri-uzaktepe/1300/860",
+    baslik: "Uzaktepe",
+    yil: "2023",
+    teknik: "Tuval üzerine yağlı boya",
+    olcu: "100 × 66 cm",
+    aciklama: "Ufuk çizgisinin üzerinde yükselen tepenin, pus içinde yalnızca birkaç tonla beliren silueti.",
+    cerceve: "altin"
+  },
+  {
+    dosya: "https://picsum.photos/seed/galeri-ic-avlu/960/960",
+    baslik: "İç Avlu",
+    yil: "2021",
+    teknik: "Karışık teknik, kâğıt üzerine",
+    olcu: "48 × 48 cm",
+    aciklama: "Eski bir avlunun duvarlarında dolaşan öğle gölgeleri; kâğıt dokusunun izin verdiği ölçüde hafif.",
+    cerceve: "siyah"
+  }
+];
+</script>
+
+<style>
+/* =====================================================================
+   1) TEMEL DEĞİŞKENLER VE SIFIRLAMA
+   ===================================================================== */
+:root{
+  --duvar: #e8e2d6;          /* sıcak kırık beyaz duvar */
+  --duvar-koyu: #d9d1c2;
+  --murekkep: #2a241d;       /* ana metin rengi */
+  --soluk: #6e6456;          /* ikincil metin */
+  --vurgu: #a9863f;          /* altın varak vurgusu */
+  --kagit: #faf7f0;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body{
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--murekkep);
+  background-color: var(--duvar);
+  /* Mat duvar dokusu: yumuşak ışık geçişleri + ince yatay/dikey doku */
+  background-image:
+    radial-gradient(900px 520px at 18% 6%, rgba(255,255,255,.55), transparent 70%),
+    radial-gradient(760px 560px at 84% 28%, rgba(0,0,0,.06), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,105,85,.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120,105,85,.025) 0 1px, transparent 1px 5px);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img{ display: block; max-width: 100%; }
+
+/* Sadece ekran okuyucuya görünen içerik */
+.sr-only{
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* İçeriğe atlama bağlantısı */
+.atla{
+  position: absolute;
+  left: 16px; top: -80px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: #221e19;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: top .2s ease;
+}
+.atla:focus{ top: 16px; }
+
+/* Görünür odak göstergeleri */
+:focus-visible{
+  outline: 2px solid var(--vurgu);
+  outline-offset: 4px;
+}
+
+/* =====================================================================
+   2) GİRİŞ (MÜZE GİRİŞ DUVARI)
+   ===================================================================== */
+.giris{
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(90px, 14vh, 160px) 24px clamp(56px, 8vh, 96px);
+}
+/* Üstte ince dikey çizgi */
+.giris::before{
+  content: "";
+  flex: 0 0 auto;
+  width: 1px;
+  height: clamp(38px, 7vh, 68px);
+  margin-bottom: 26px;
+  background: linear-gradient(180deg, transparent, rgba(70,60,45,.5));
+}
+/* Altta zarif zemin çizgisi */
+.giris::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(720px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(60,50,40,.35), transparent);
+}
+
+.giris-ust{
+  margin: 0 0 24px;
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+}
+.giris h1{
+  margin: 0;
+  font-size: clamp(2.7rem, 10vw, 7.2rem);
+  font-weight: 300;
+  line-height: .95;
+  letter-spacing: .02em;
+}
+.giris-alt{
+  margin: 18px 0 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.95rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .03em;
+  color: #52483c;
+}
+.giris-not{
+  margin: 34px 0 0;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #7a6f60;
+}
+
+/* =====================================================================
+   3) GALERİ BÖLÜMÜ
+   ===================================================================== */
+.galeri{
+  padding: clamp(40px, 6vw, 80px) 24px clamp(96px, 12vw, 160px);
+}
+
+.galeri-baslik{
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 1280px;
+  margin: 0 auto clamp(44px, 6vw, 80px);
+  font-family: var(--sans);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #786e60;
+}
+.galeri-baslik::before,
+.galeri-baslik::after{
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(70,60,45,.25));
+}
+.galeri-baslik::after{
+  background: linear-gradient(90deg, rgba(70,60,45,.25), transparent);
+}
+
+.galeri-ic{
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Eser ızgarası — masaüstünde 2 sütun, mobilde 1 sütun */
+.eserler{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(56px, 7vw, 100px) clamp(44px, 6vw, 88px);
+  align-items: stretch;
+}
+
+/* Tek bir eser: sahne (çerçeve) + künye */
+.eser{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2vw, 24px);
+  margin: 0;
+}
+
+/* Kaydırıldıkça belirme animasyonu (JS ile tetiklenir) */
+.eser--gizli{
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.16,.84,.32,1);
+  transition-delay: var(--gecikme, 0ms);
+}
+.eser--gizli.gorunur{
+  opacity: 1;
+  transform: none;
+}
+
+/* Eserin asıldığı duvar bölümü */
+.eser-sahne{
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+/* Spot ışığı: çerçevenin üstünden düşen yumuşak radyal aydınlatma */
+.eser-sahne::before{
+  content: "";
+  position: absolute;
+  inset: -2% 0 auto 0;
+  height: 74%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 70% at 50% 0%,
+    rgba(255,250,236,.82) 0%,
+    rgba(255,246,226,.36) 36%,
+    rgba(255,246,226,0) 72%
+  );
+}
+
+/* Çerçeveyi açan düğme (klavyeyle de erişilebilir) */
+.eser-tetik{
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.eser-tetik:focus-visible{
+  outline: 2px solid var(--vurgu);
+  outline-offset: 10px;
+}
+
+/* ---- GERÇEKÇİ ÇERÇEVELER (saf CSS) ---- */
+.cerceve{
+  --kal: 15px;   /* çerçeve kalınlığı */
+  --mat: 26px;   /* paspartu genişliği */
+  --golge-uzak: 0 24px 38px -18px rgba(45,35,25,.55);
+  --golge-yakin: 0 10px 18px -9px rgba(45,35,25,.35);
+
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--kal);
+  background-color: #b08d3f;
+  box-shadow: var(--golge-uzak), var(--golge-yakin);
+  transition:
+    transform .55s cubic-bezier(.22,.61,.36,1),
+    box-shadow .55s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Çerçevenin profil/konik kabartma katmanı */
+.cerceve::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Klasik altın varak */
+.cerceve--altin{
+  background-color: #b28c3c;
+  background-image: linear-gradient(
+    135deg,
+    #e2c377 0%, #b08a3c 24%, #f0d993 44%,
+    #98742a 64%, #cfa955 84%, #a8822f 100%
+  );
+}
+.cerceve--altin::before{
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,.10) 0 1px,
+    transparent 1px 3px,
+    rgba(0,0,0,.07) 3px 4px,
+    transparent 4px 6px
+  );
+  box-shadow:
+    inset 0 0 0 1px #7c5f22,
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(0,0,0,.45),
+    inset 0 0 0 5px rgba(90,65,20,.30),
+    inset 0 0 14px rgba(0,0,0,.35);
+}
+
+/* Koyu ahşap */
+.cerceve--ahsap{
+  background-color: #4a2f1b;
+  background-image: linear-gradient(
+    150deg,
+    #6d4727 0%, #3b2412 42%, #5c3a1e 68%, #2e1c0e 100%
+  );
+}
+.cerceve--ahsap::before{
+  background: repeating-linear-gradient(
+    88deg,
+    rgba(0,0,0,.14) 0 2px,
+    transparent 2px 8px,
+    rgba(255,255,255,.05) 8px 9px,
+    transparent 9px 15px
+  );
+  box-shadow:
+    inset 0 0 0 1px #241509,
+    inset 0 1px 0 rgba(255,220,180,.22),
+    inset 0 -1px 0 rgba(0,0,0,.6),
+    inset 0 0 0 5px rgba(0,0,0,.32);
+}
+
+/* İnce siyah modern */
+.cerceve--siyah{
+  --kal: 10px;
+  --mat: 22px;
+  background-color: #141414;
+  background-image: linear-gradient(
+    135deg,
+    #2a2a2a 0%, #0c0c0c 48%, #202020 78%, #080808 100%
+  );
+}
+.cerceve--siyah::before{
+  background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 32%, rgba(0,0,0,.5));
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(0,0,0,.8);
+}
+
+/* Beyaz paspartu: çerçevenin iç gölgesiyle derinlik */
+.paspartu{
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  padding: var(--mat);
+  background-color: #f7f3ea;
+  background-image: linear-gradient(180deg, #fcf9f3, #f1ebde);
+  box-shadow:
+    inset 0 3px 10px rgba(0,0,0,.28),
+    inset 0 0 0 1px rgba(0,0,0,.12),
+    inset 0 -2px 6px rgba(0,0,0,.07);
+}
+
+/* Resmin kendisi: kırpma yok, oran korunur */
+.resim{
+  position: relative;
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+  box-shadow:
+    0 0 0 1px rgba(60,50,40,.30),
+    0 2px 6px rgba(0,0,0,.16);
+}
+.resim img{
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  background: #ded7c8;
+}
+/* Resmin üzerine inen hafif iç gölge (cam/oyma hissi) */
+.resim::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,.18),
+    inset 0 0 0 1px rgba(0,0,0,.12);
+}
+
+/* Fareyle üzerine gelince çerçeve hafifçe yükselir, gölge derinleşir */
+.eser-tetik:hover .cerceve,
+.eser-tetik:focus-visible .cerceve{
+  transform: translateY(-7px);
+  --golge-uzak: 0 38px 58px -20px rgba(45,35,25,.62);
+  --golge-yakin: 0 16px 26px -10px rgba(45,35,25,.45);
+}
+
+/* ---- MÜZE KÜNYESİ ---- */
+.kunye{
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: fit-content;
+  max-width: min(100%, 340px);
+  padding: 13px 18px 15px;
+  text-align: left;
+  line-height: 1.35;
+  background: rgba(250,247,240,.84);
+  border: 1px solid rgba(70,58,44,.12);
+  border-left: 2px solid var(--vurgu);
+  box-shadow: 0 8px 16px -12px rgba(45,35,25,.55);
+}
+.kunye-numara{
+  margin-bottom: 3px;
+  font-family: var(--sans);
+  font-size: .62rem;
+  letter-spacing: .26em;
+  color: var(--vurgu);
+}
+.kunye-baslik{
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: #2a241d;
+}
+.kunye-satir{
+  font-family: var(--serif);
+  font-size: .92rem;
+  letter-spacing: .02em;
+  color: #6a6052;
+}
+
+/* =====================================================================
+   4) HAKKINDA BÖLÜMÜ
+   ===================================================================== */
+.hakkinda{
+  padding: clamp(72px, 11vw, 130px) 24px;
+  color: #e8e1d4;
+  background-color: #221e19;
+  background-image: radial-gradient(900px 420px at 50% 0%, rgba(255,240,210,.07), transparent 70%);
+}
+.hakkinda-ic{
+  max-width: 760px;
+  margin: 0 auto;
+}
+.bolum-ust{
+  margin: 0 0 22px;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #c5a568;
+}
+.hakkinda h2{
+  margin: 0 0 28px;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+.hakkinda p{
+  margin: 0 0 20px;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: #cfc6b6;
+}
+.hakkinda .imza{
+  display: inline-block;
+  margin: 14px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid rgba(232,225,212,.15);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: #e8e1d4;
+}
+
+/* =====================================================================
+   5) ALT BİLGİ
+   ===================================================================== */
+.altbilgi{
+  padding: clamp(46px, 6vw, 68px) 24px 36px;
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .05em;
+  line-height: 1.7;
+  color: #9d9282;
+  background-color: #1b1815;
+}
+.altbilgi-ic{
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 26px 48px;
+}
+.altbilgi-sutun p{ margin: 0; }
+.altbilgi-sutun .altbilgi-baslik{
+  margin-bottom: 6px;
+  font-size: .64rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #c5a568;
+}
+.altbilgi a{
+  color: #dcd0b8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(220,208,184,.3);
+  transition: color .2s ease, border-color .2s ease;
+}
+.altbilgi a:hover,
+.altbilgi a:focus-visible{
+  color: #fff;
+  border-color: #fff;
+}
+.altbilgi .telif{
+  flex: 1 1 100%;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  font-size: .7rem;
+  color: #7c7365;
+}
+
+/* =====================================================================
+   6) LIGHTBOX (TAM EKRAN GÖRÜNTÜLEYİCİ)
+   ===================================================================== */
+.lightbox{
+  --lb-h: min(88vh, 900px);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: clamp(12px, 3vw, 32px);
+  background: rgba(17,14,11,.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+.lightbox[hidden]{ display: none; }
+.lightbox.acik{ opacity: 1; }
+
+.lb-icerik{
+  position: relative;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+  grid-template-rows: minmax(0, 1fr);
+  width: min(1220px, 100%);
+  height: var(--lb-h);
+  max-height: 88vh;
+  overflow: hidden;
+  color: var(--murekkep);
+  background: #f4efe3;
+  box-shadow:
+    0 40px 90px rgba(0,0,0,.65),
+    0 10px 30px rgba(0,0,0,.4);
+  animation: lb-giris .4s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes lb-giris{
+  from{ opacity: 0; transform: translateY(14px) scale(.99); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* Görsel alanı (koyu zemin) */
+.lb-sahne{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 28px;
+  background: radial-gradient(circle at 50% 35%, #2c2722 0%, #17130f 72%);
+}
+.lb-sahne img{
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--lb-h) - 56px);
+  box-shadow: 0 20px 55px rgba(0,0,0,.6);
+}
+
+/* Bilgi paneli */
+.lb-bilgi{
+  min-height: 0;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 3.4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #f4efe3;
+}
+.lb-sayi{
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .28em;
+  color: var(--vurgu);
+}
+.lb-baslik{
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.lb-kunye{
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: #6b6052;
+}
+.lb-aciklama{
+  margin: 18px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(70,58,44,.16);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #453c31;
+}
+
+/* Yuvarlak lightbox düğmeleri */
+.lb-dugme{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(20,17,14,.62);
+  color: #f4efe3;
+  cursor: pointer;
+  z-index: 4;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.lb-dugme:hover{
+  background: rgba(20,17,14,.92);
+  border-color: rgba(255,255,255,.6);
+}
+.lb-dugme:focus-visible{
+  outline: 2px solid #e3c98c;
+  outline-offset: 3px;
+}
+.lb-dugme svg{ display: block; }
+
+.lb-kapat{
+  position: fixed;
+  top: clamp(12px, 2.4vw, 24px);
+  right: clamp(12px, 2.4vw, 24px);
+  z-index: 6;
+}
+
+.lb-ok{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lb-ok--sol{ left: clamp(8px, 2vw, 18px); }
+.lb-ok--sag{ right: clamp(8px, 2vw, 18px); }
+
+/* =====================================================================
+   7) DUYARLI (RESPONSIVE) AYARLAR
+   ===================================================================== */
+@media (max-width: 840px){
+  /* Lightbox mobilde tek sütun, panel sayfa gibi kayar */
+  .lb-icerik{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    max-height: none;
+    width: min(620px, 100%);
+    overflow: visible;
+  }
+  .lb-sahne{ padding: 14px; }
+  .lb-sahne img{ max-height: 52vh; }
+  .lb-bilgi{
+    overflow: visible;
+    padding: 26px 24px 32px;
+  }
+}
+
+@media (max-width: 760px){
+  /* Galeri tek sütun */
+  .eserler{
+    grid-template-columns: 1fr;
+    gap: 68px;
+  }
+}
+
+@media (max-width: 560px){
+  body{ font-size: 17px; }
+  .giris{ min-height: 68vh; }
+  .galeri{ padding-left: 18px; padding-right: 18px; }
+  .hakkinda{ padding-left: 20px; padding-right: 20px; }
+
+  /* Küçük ekranlarda daha ince çerçeve ve paspartu */
+  .cerceve{ --kal: 11px; --mat: 16px; }
+  .cerceve--siyah{ --kal: 8px; --mat: 13px; }
+
+  .eser-tetik:hover .cerceve,
+  .eser-tetik:focus-visible .cerceve{ transform: translateY(-4px); }
+
+  .lb-dugme{ width: 42px; height: 42px; }
+}
+
+/* =====================================================================
+   8) AZALTILMIŞ HAREKET TERCİHİ
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .eser--gizli{ opacity: 1; transform: none; }
+
+  .eser-tetik:hover .cerceve,
+  .eser-tetik:focus-visible .cerceve{ transform: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="atla" href="#galeri">Eserlere geç</a>
+
+<!-- ============================ GİRİŞ ============================ -->
+<header class="giris">
+  <p class="giris-ust">Sergi · 2025</p>
+  <h1>Leyla Aksoy</h1>
+  <p class="giris-alt">Sessiz Yüzeyler</p>
+  <p class="giris-not">Yağlı boya ve karışık teknik · 12 Eylül – 30 Ekim</p>
+</header>
+
+<main id="icerik">
+
+  <!-- ============================ GALERİ ============================ -->
+  <section class="galeri" id="galeri" aria-labelledby="galeri-baslik">
+    <h2 class="galeri-baslik" id="galeri-baslik">Eserler</h2>
+    <div class="galeri-ic">
+      <!-- Eserler JavaScript ile ESERLER dizisinden üretilir -->
+      <div class="eserler" id="galeri-listesi"></div>
+    </div>
+  </section>
+
+  <!-- ============================ HAKKINDA ============================ -->
+  <section class="hakkinda" id="hakkinda" aria-labelledby="hakkinda-baslik">
+    <div class="hakkinda-ic">
+      <p class="bolum-ust">Hakkında</p>
+      <h2 id="hakkinda-baslik">Yüzeyin sessizliği üzerine</h2>
+      <p>
+        Leyla Aksoy, resimlerinde gündelik hayatın sıradan anlarını ışığın ve boşluğun
+        diline çeviriyor. Tuval üzerine yağlı boya ve karışık teknikle çalışıyor;
+        katmanlar arasında bıraktığı izleri, silinmiş alanları ve sessiz yüzeyleri
+        öne çıkarıyor.
+      </p>
+      <p>
+        1990’da İstanbul’da doğdu; Mimar Sinan Güzel Sanatlar Üniversitesi Resim
+        Bölümü’nden mezun oldu. Çalışmaları Türkiye’de ve yurt dışında çeşitli karma
+        sergilerde yer aldı. Bu sergi, sanatçının son dönem işlerini bir araya getiriyor.
+      </p>
+      <p class="imza">Leyla Aksoy</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ ALT BİLGİ ============================ -->
+<footer class="altbilgi">
+  <div class="altbilgi-ic">
+    <div class="altbilgi-sutun">
+      <p class="altbilgi-baslik">Atölye</p>
+      <p>Kadıköy, İstanbul</p>
+    </div>
+    <div class="altbilgi-sutun">
+      <p class="altbilgi-baslik">İletişim</p>
+      <p><a href="mailto:merhaba@leylaaksoy.example">merhaba@leylaaksoy.example</a></p>
+    </div>
+    <p class="telif">© 2025 Leyla Aksoy. Tüm eserler ve görseller sanatçıya aittir.</p>
+  </div>
+</footer>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+     aria-labelledby="lb-baslik" aria-describedby="lb-aciklama" hidden>
+
+  <button class="lb-dugme lb-kapat" type="button" aria-label="Görüntüleyiciyi kapat">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="lb-icerik">
+    <div class="lb-sahne">
+      <button class="lb-dugme lb-ok lb-ok--sol" type="button" aria-label="Önceki eser">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <img id="lb-gorsel" alt="">
+
+      <button class="lb-dugme lb-ok lb-ok--sag" type="button" aria-label="Sonraki eser">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lb-bilgi">
+      <p class="lb-sayi" id="lb-sayi"></p>
+      <h2 class="lb-baslik" id="lb-baslik"></h2>
+      <p class="lb-kunye" id="lb-kunye"></p>
+      <p class="lb-aciklama" id="lb-aciklama"></p>
+      <p class="sr-only" id="lb-duyuru" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var VERI = (typeof ESERLER !== "undefined") ? ESERLER : [];
+  var galeriListesi = document.getElementById("galeri-listesi");
+  var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* -------------------------------------------------------------------
+     Yardımcılar
+     ------------------------------------------------------------------- */
+
+  // HTML kaçışı (verileri güvenli şekilde şablona yerleştirmek için)
+  function kacis(metin) {
+    return String(metin == null ? "" : metin).replace(/[&<>"']/g, function (k) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[k];
+    });
+  }
+
+  // "eser1.jpg" → "images/eser1.jpg"; tam URL ise olduğu gibi bırakılır
+  function resimYolu(dosya) {
+    if (!dosya) return "";
+    if (/^(https?:)?\/\//i.test(dosya) || /^(\/|data:)/i.test(dosya)) return dosya;
+    return "images/" + dosya;
+  }
+
+  // Çerçeve stilini güvenli biçimde sınıfa çevirir
+  function cerceveSinifi(stil) {
+    var gecerli = ["altin", "ahsap", "siyah"];
+    var secim = gecerli.indexOf(stil) >= 0 ? stil : "altin";
+    return "cerceve cerceve--" + secim;
+  }
+
+  // Anlamlı alt metni: başlık, yıl, teknik, ölçü
+  function altMetni(eser) {
+    return [eser.baslik, eser.yil, eser.teknik, eser.olcu]
+      .filter(Boolean)
+      .join(", ");
+  }
+
+  // Resim yüklenemezse gösterilecek yerel SVG yer tutucu
+  function yedekGorsel(baslik) {
+    var metin = kacis(baslik || "Eser");
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#e0d8c8"/><stop offset="1" stop-color="#bfb39d"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="900" height="1100" fill="url(#g)"/>' +
+        '<text x="450" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#5c5145">' + metin + '</text>' +
+        '<text x="450" y="595" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#7d7363">Görsel yüklenemedi</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* -------------------------------------------------------------------
+     Galeriyi oluştur
+     ------------------------------------------------------------------- */
+
+  function eserKartiOlustur(eser, indeks) {
+    var figure = document.createElement("figure");
+    figure.className = "eser eser--gizli";
+    figure.style.setProperty("--gecikme", Math.min(indeks, 5) * 70 + "ms");
+
+    var kaynak = resimYolu(eser.dosya);
+    var alt = altMetni(eser);
+
+    figure.innerHTML =
+      '<div class="eser-sahne">' +
+        '<button class="eser-tetik" type="button" data-indeks="' + indeks + '" ' +
+                'aria-haspopup="dialog" aria-label="Büyüt: ' + kacis(eser.baslik) + '">' +
+          '<span class="' + cerceveSinifi(eser.cerceve) + '">' +
+            '<span class="paspartu">' +
+              '<span class="resim">' +
+                '<img src="' + kacis(kaynak) + '" alt="' + kacis(alt) + '" ' +
+                     'loading="lazy" decoding="async">' +
+              '</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>' +
+      '</div>' +
+      '<figcaption class="kunye">' +
+        '<span class="kunye-numara">' + String(indeks + 1).padStart(2, "0") + '</span>' +
+        '<span class="kunye-baslik">' + kacis(eser.baslik) + '</span>' +
+        '<span class="kunye-satir">' + kacis(eser.yil) + '</span>' +
+        '<span class="kunye-satir">' + kacis(eser.teknik) + '</span>' +
+        '<span class="kunye-satir">' + kacis(eser.olcu) + '</span>' +
+      '</figcaption>';
+
+    // Yüklenemeyen resimler için zarif bir yer tutucuya düş
+    var img = figure.querySelector("img");
+    img.addEventListener("error", function () {
+      if (img.dataset.yedek === "1") return;
+      img.dataset.yedek = "1";
+      img.src = yedekGorsel(eser.baslik);
+    });
+
+    return figure;
+  }
+
+  if (VERI.length && galeriListesi) {
+    var parca = document.createDocumentFragment();
+    VERI.forEach(function (eser, i) {
+      parca.appendChild(eserKartiOlustur(eser, i));
+    });
+    galeriListesi.appendChild(parca);
+  }
+
+  /* -------------------------------------------------------------------
+     Kaydırıldıkça yumuşak belirme
+     ------------------------------------------------------------------- */
+
+  var eserler = Array.prototype.slice.call(document.querySelectorAll(".eser"));
+
+  if (azHareket || !("IntersectionObserver" in window)) {
+    // Hareket azaltılmışsa veya tarayıcı desteklemiyorsa doğrudan göster
+    eserler.forEach(function (el) { el.classList.remove("eser--gizli"); });
+  } else {
+    var gozlemci = new IntersectionObserver(function (girisler, goz) {
+      girisler.forEach(function (giris) {
+        if (giris.isIntersecting) {
+          giris.target.classList.add("gorunur");
+          goz.unobserve(giris.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+
+    eserler.forEach(function (el) { gozlemci.observe(el); });
+  }
+
+  /* -------------------------------------------------------------------
+     Lightbox
+     ------------------------------------------------------------------- */
+
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+
+  var lbGorsel    = document.getElementById("lb-gorsel");
+  var lbBaslik    = document.getElementById("lb-baslik");
+  var lbKunye     = document.getElementById("lb-kunye");
+  var lbAciklama  = document.getElementById("lb-aciklama");
+  var lbSayi      = document.getElementById("lb-sayi");
+  var lbDuyuru    = document.getElementById("lb-duyuru");
+  var kapatDugmesi = lb.querySelector(".lb-kapat");
+  var dugmeler    = Array.prototype.slice.call(lb.querySelectorAll("button"));
+
+  var aktif = -1;      // açık olan eserin sırası
+  var sonOdak = null;  // kapatınca geri verilecek odak
+
+  function guncelle(indeks) {
+    var toplam = VERI.length;
+    if (!toplam) return;
+
+    aktif = ((indeks % toplam) + toplam) % toplam;
+    var eser = VERI[aktif];
+
+    lbGorsel.dataset.yedek = "0";
+    lbGorsel.src = resimYolu(eser.dosya);
+    lbGorsel.alt = altMetni(eser);
+
+    lbBaslik.textContent = eser.baslik || "";
+    lbKunye.textContent = [eser.yil, eser.teknik, eser.olcu].filter(Boolean).join(" · ");
+    lbAciklama.textContent = eser.aciklama || "";
+    lbSayi.textContent = (aktif + 1) + " / " + toplam;
+    lbDuyuru.textContent = (aktif + 1) + " / " + toplam + " — " + (eser.baslik || "");
+
+    // Komşu eserleri önden yükle (geçişler daha akıcı olsun)
+    if (toplam > 1) {
+      [-1, 1].forEach(function (fark) {
+        var komsu = VERI[(aktif + fark + toplam) % toplam];
+        if (komsu) {
+          var im = new Image();
+          im.src = resimYolu(komsu.dosya);
+        }
+      });
+    }
+  }
+
+  function ac(indeks) {
+    sonOdak = document.activeElement;
+    guncelle(indeks);
+    lb.hidden = false;
+    document.body.classList.add("kaydirma-kilit");
+    requestAnimationFrame(function () { lb.classList.add("acik"); });
+    if (kapatDugmesi) kapatDugmesi.focus();
+  }
+
+  function kapat() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lb.classList.remove("acik");
+    document.body.classList.remove("kaydirma-kilit");
+    aktif = -1;
+    if (sonOdak && typeof sonOdak.focus === "function") sonOdak.focus();
+    sonOdak = null;
+  }
+
+  // Lightbox görseli yüklenemezse yer tutucu
+  lbGorsel.addEventListener("error", function () {
+    if (aktif < 0 || lbGorsel.dataset.yedek === "1") return;
+    lbGorsel.dataset.yedek = "1";
+    lbGorsel.src = yedekGorsel(VERI[aktif].baslik);
+  });
+
+  // Galeride bir esere tıklanınca aç
+  if (galeriListesi) {
+    galeriListesi.addEventListener("click", function (olay) {
+      var dugme = olay.target.closest(".eser-tetik");
+      if (!dugme) return;
+      ac(Number(dugme.dataset.indeks));
+    });
+  }
+
+  // Düğmeler
+  kapatDugmesi.addEventListener("click", kapat);
+  lb.querySelector(".lb-ok--sol").addEventListener("click", function () { guncelle(aktif - 1); });
+  lb.querySelector(".lb-ok--sag").addEventListener("click", function () { guncelle(aktif + 1); });
+
+  // Arka plana tıklayınca kapat (panel dışı)
+  lb.addEventListener("click", function (olay) {
+    if (olay.target === lb) kapat();
+  });
+
+  // Klavye: ESC kapat, oklar gezin, Tab odak tuzağı
+  document.addEventListener("keydown", function (olay) {
+    if (lb.hidden) return;
+
+    if (olay.key === "Escape") {
+      olay.preventDefault();
+      kapat();
+    } else if (olay.key === "ArrowLeft") {
+      olay.preventDefault();
+      guncelle(aktif - 1);
+    } else if (olay.key === "ArrowRight") {
+      olay.preventDefault();
+      guncelle(aktif + 1);
+    } else if (olay.key === "Tab") {
+      var odakli = document.activeElement;
+      var ilk = dugmeler[0];
+      var son = dugmeler[dugmeler.length - 1];
+
+      if (olay.shiftKey && (odakli === ilk || !lb.contains(odakli))) {
+        olay.preventDefault();
+        son.focus();
+      } else if (!olay.shiftKey && (odakli === son || !lb.contains(odakli))) {
+        olay.preventDefault();
+        ilk.focus();
+      }
+    }
+  });
+
+  // Dokunmatikte yatay kaydırma ile eser değiştirme
+  var baslangicX = 0, baslangicY = 0, dokunmaVar = false;
+
+  lb.addEventListener("touchstart", function (olay) {
+    if (olay.touches.length !== 1) { dokunmaVar = false; return; }
+    baslangicX = olay.touches[0].clientX;
+    baslangicY = olay.touches[0].clientY;
+    dokunmaVar = true;
+  }, { passive: true });
+
+  lb.addEventListener("touchend", function (olay) {
+    if (!dokunmaVar) return;
+    dokunmaVar = false;
+
+    var t = olay.changedTouches[0];
+    if (!t) return;
+
+    var dx = t.clientX - baslangicX;
+    var dy = t.clientY - baslangicY;
+
+    // Yeterince uzun ve yatay bir hareketse eser değiştir
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      guncelle(aktif + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  lb.addEventListener("touchcancel", function () { dokunmaVar = false; }, { passive: true });
+})();
+</script>
+
+<style>
+/* Lightbox açıkken arka plan kaydırmasını kilitle */
+body.kaydirma-kilit{ overflow: hidden; }
+</style>
+
+</body>
+</html>
